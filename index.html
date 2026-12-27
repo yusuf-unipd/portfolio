@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Youssef Mohamed | Production and mechatronics engineer</title>
+  <meta name="description" content="Projects by Youssef Mohamed, production engineer and MSc Mechatronics student in Padova: robot design in SOLIDWORKS, factory simulation, lean, control and machine vision.">
+  <link rel="canonical" href="https://yusuf-unipd.github.io/portfolio/">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Youssef Mohamed | Production and mechatronics engineer">
+  <meta property="og:description" content="Robot design in SOLIDWORKS, factory simulation, lean, control and machine vision.">
+  <meta property="og:url" content="https://yusuf-unipd.github.io/portfolio/">
+  <meta property="og:image" content="https://yusuf-unipd.github.io/portfolio/images/social-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to the projects</a>
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="#top">Youssef Mohamed</a>
+      <nav aria-label="Page">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro wrap">
+      <div>
+        <h1>Youssef Mohamed</h1>
+        <p class="role">Production engineer, studying MSc Mechatronics at the University of Padova</p>
+        <p>I work where production meets automation: lean methods on the shop floor, factory simulation, control and machine vision.</p>
+        <p><strong>Looking for a six-month internship or MSc thesis from March 2027, in Italy or abroad.</strong></p>
+        <p class="buttons">
+          <a class="button" href="Youssef_Mohamed_CV.pdf">CV in English (PDF)</a>
+          <a class="button plain" href="Youssef_Mohamed_CV_IT.pdf" lang="it">CV in italiano (PDF)</a>
+        </p>
+        <p class="links">
+          <a href="mailto:useifessam@outlook.com">useifessam@outlook.com</a>
+          <a href="https://www.linkedin.com/in/useifessam">LinkedIn</a>
+          <a href="https://github.com/yusuf-unipd">GitHub</a>
+        </p>
+      </div>
+      <img class="portrait" src="images/portrait.jpg" width="1000" height="1000" alt="Portrait of Youssef Mohamed">
+    </section>
+
+    <section id="projects" class="wrap">
+      <h2>Projects</h2>
+      <p class="note">Team projects are marked. Their results belong to the whole team.</p>
+
+      <ul class="index">
+        <li><a href="#robot-cell">Robot cell for a panel bender</a> <span>197 components and two motion studies</span></li>
+        <li><a href="#control-box">Sheet-metal control box</a> <span>96 components, with flat patterns and drawings</span></li>
+        <li><a href="#delta-robot">Delta robot in SOLIDWORKS</a> <span>120 components, checked for collisions at 20&nbsp;positions</span></li>
+        <li><a href="#factory-simulation">Factory simulation</a> <span>4&nbsp;AGVs for 236&nbsp;parts per shift</span></li>
+        <li><a href="#changeover">Changeover reduction</a> <span>about 72% less changeover time in a steel plant</span></li>
+        <li><a href="#pedestrian-detection">Pedestrian detection</a> <span>24 times faster at almost the same accuracy</span></li>
+        <li><a href="#buck-converter">Buck converter control</a> <span>no ringing with PID, measured on the bench</span></li>
+        <li><a href="#motor">DC motor identification</a> <span>24 test series on a real servo motor</span></li>
+        <li><a href="#quadrotor">Quadrotor control</a> <span>speed against control effort, simulated in MATLAB</span></li>
+        <li><a href="#warehouse">Warehouse simulation in C++</a> <span>10 AGV threads feeding one assembly station</span></li>
+      </ul>
+
+      <article id="robot-cell">
+        <header>
+          <h3>Robot cell for a panel bender</h3>
+          <p>Personal project<br>December 2026<br>SOLIDWORKS 2026</p>
+        </header>
+        <div class="body">
+          <p>A six-axis robot loads sheet-metal blanks into a panel bender. I saw a cell like this on a visit to Salvagnini and wanted to build one in CAD. The model has 197 components and two motion studies.</p>
+          <figure>
+            <video autoplay muted loop playsinline controls preload="metadata" width="960" height="540" poster="images/robot-cell-sequence.jpg" aria-label="Animated 3D model of a yellow robot that scans a stack of blanks with a laser line, picks one up, holds it at a sensor, turns it upright and loads it into a panel bender">
+              <source src="images/robot-cell-sequence.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+            </video>
+            <figcaption>The sequence I saw on the visit, repeated in the model.</figcaption>
+          </figure>
+          <p>What the robot does:</p>
+          <ol>
+            <li>It scans the stack with a laser line.</li>
+            <li>It picks up a sheet with suction cups.</li>
+            <li>It holds the sheet at a sensor for a moment.</li>
+            <li>It turns the sheet upright and carries it to the machine.</li>
+            <li>It loads the panel bender.</li>
+            <li>It fetches the next sheet and waits with it.</li>
+          </ol>
+          <p>The real cell has RVS, Salvagnini's Robot Vision System. In my model the sensors are only simple shapes.</p>
+          <figure>
+            <video muted loop playsinline controls preload="none" width="960" height="540" poster="images/robot-cell-still.jpg" aria-label="Animated 3D model of the same robot swapping a blank for a finished tray and stacking the tray">
+              <source src="images/robot-cell-cycle.mp4" type="video/mp4">
+            </video>
+            <figcaption>A second cycle, as Salvagnini describes it for the <a href="https://www.salvagninigroup.com/en-INT/products/panel-benders/P-Robot">P-Robot</a>: the gripper takes the finished tray and loads the next blank in one visit. Press play to see it.</figcaption>
+          </figure>
+          <div class="pair">
+            <figure>
+              <img src="images/robot-cell-gripper.jpg" width="900" height="870" loading="lazy" alt="3D model of the two-sided vacuum gripper with short suction cups on top and long ones below">
+              <figcaption>The two-sided gripper. One side holds the next blank, the other takes the finished tray.</figcaption>
+            </figure>
+            <div>
+              <dl>
+                <div><dt>Robot</dt><dd>link lengths from public FANUC R‑2000iC/165F data; the model reaches 2,655&nbsp;mm, as in the data sheet</dd></div>
+                <div><dt>Gripper</dt><dd>two-sided, like the real one; my version has 20&nbsp;suction cups on aluminium profiles and weighs 28&nbsp;kg</dd></div>
+                <div><dt>Wrist load</dt><dd>236&nbsp;Nm with both panels, 940&nbsp;Nm allowed</dd></div>
+                <div><dt>Gripper strength</dt><dd>first check with standard formulas: at three times the normal load, the checked metal parts use at most 18% of their limit</dd></div>
+                <div><dt>Joint speed</dt><dd>at the pace of the real cell at most 96°/s on axis&nbsp;1, 130°/s allowed</dd></div>
+                <div><dt>Tray</dt><dd>745 × 545 × 31&nbsp;mm in 1&nbsp;mm steel, with its flat pattern</dd></div>
+                <div><dt>Collision check</dt><dd>72&nbsp;positions of the two cycles</dd></div>
+              </dl>
+            </div>
+          </div>
+          <figure>
+            <a href="documents/gripper-assembly-drawing.pdf"><img src="images/gripper-drawing.jpg" width="1608" height="1137" loading="lazy" alt="Assembly drawing of the vacuum gripper with numbered parts, a view of the robot side and a parts list with eight lines"></a>
+            <figcaption>Assembly drawing of the gripper with its parts list.</figcaption>
+          </figure>
+          <p>It is a design concept. The robot, the machine and the sensors are simplified. Only the gripper has a strength check, without fatigue and without a crash. It is not an official FANUC or Salvagnini model.</p>
+          <p><a href="documents/gripper-assembly-drawing.pdf">Assembly drawing of the gripper (PDF)</a><br><a href="documents/gripper-adapter-drawing.pdf">Drawing of the gripper adapter (PDF)</a><br><a href="documents/gripper-strength-check.pdf">First strength check of the gripper (PDF, 1 page)</a></p>
+        </div>
+      </article>
+
+      <article id="control-box">
+        <header>
+          <h3>Sheet-metal control box</h3>
+          <p>Personal project<br>December 2026<br>SOLIDWORKS 2026</p>
+        </header>
+        <div class="body">
+          <p>A control box for a small machine, made for laser cutting and bending. The assembly has 96 components: five sheet-metal parts, the hinges and screws, and the electrical parts inside.</p>
+          <div class="pair">
+            <figure>
+              <video muted loop playsinline controls preload="none" width="720" height="900" poster="images/control-box-exploded.jpg" aria-label="Animated 3D model of a grey control box. The door opens, the mounting plate, the gland plate and the wall rails move out, and everything goes back together.">
+                <source src="images/control-box.mp4" type="video/mp4">
+              </video>
+              <figcaption>Press play to see it open and come apart.</figcaption>
+            </figure>
+            <div>
+              <dl>
+                <div><dt>Size</dt><dd>400 × 500 × 183&nbsp;mm, 15.8&nbsp;kg</dd></div>
+                <div><dt>Sheet metal</dt><dd>1.5&nbsp;mm steel for the box and the door, 2&nbsp;mm galvanised steel for the plates and rails</dd></div>
+                <div><dt>Flat patterns</dt><dd>all five parts as DXF files with bend lines</dd></div>
+                <div><dt>Door</dt><dd>opens 110°, checked for collisions</dd></div>
+                <div><dt>Heat</dt><dd>about 33&nbsp;W at full load, calculated to be 11&nbsp;°C warmer inside, so no fan up to 35&nbsp;°C in the hall</dd></div>
+              </dl>
+            </div>
+          </div>
+          <figure>
+            <a href="documents/control-box-body-drawing.pdf"><img src="images/control-box-flat-pattern.jpg" width="1608" height="1137" loading="lazy" alt="Drawing of the box body with its flat pattern of 739.57 by 839.57 millimetres, hole positions, a corner detail and notes for the workshop"></a>
+            <figcaption>The box body is cut from one sheet and folded. Only the corners and the front mitres are welded.</figcaption>
+          </figure>
+          <p>It is a design concept. The electrical parts are simplified, there is no wiring yet, and the protection against dust and water is not tested.</p>
+          <p><a href="documents/control-box-assembly-drawing.pdf">Assembly drawing with parts list (PDF)</a><br><a href="documents/control-box-body-drawing.pdf">Drawing of the box body (PDF)</a></p>
+        </div>
+      </article>
+
+      <article id="delta-robot">
+        <header>
+          <h3>Delta robot in SOLIDWORKS</h3>
+          <p>Personal project<br>December 2026<br>SOLIDWORKS 2026</p>
+        </header>
+        <div class="body">
+          <p>A small three-arm pick-and-place robot, modelled part by part: 22 different parts and 120 components, with an exploded view and a motion study.</p>
+          <div class="pair">
+            <figure>
+              <picture>
+                <source srcset="images/delta-robot-still.jpg" media="(prefers-reduced-motion: reduce)">
+                <img src="images/delta-robot-moving.webp" width="560" height="667" loading="lazy" alt="Animated 3D model of the delta robot moving its suction cup across the work area">
+              </picture>
+            </figure>
+            <div>
+              <dl>
+                <div><dt>Work area</dt><dd>Ø290 × 100&nbsp;mm</dd></div>
+                <div><dt>Drive</dt><dd>three NEMA 17 stepper motors with 5.18:1 planetary gearboxes</dd></div>
+                <div><dt>Frame</dt><dd>30 × 60&nbsp;mm aluminium profiles and 10&nbsp;mm plates</dd></div>
+                <div><dt>Tool</dt><dd>vacuum suction cup</dd></div>
+                <div><dt>Collision check</dt><dd>20&nbsp;positions in the work area</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p>It is a design concept: strength, tolerances and control are not checked yet.</p>
+          <p><a href="https://github.com/yusuf-unipd/delta-robot">3D model, STEP file and time-lapse on GitHub</a></p>
+        </div>
+      </article>
+
+      <article id="factory-simulation">
+        <header>
+          <h3>Factory simulation and AGV fleet sizing</h3>
+          <p>University of Padova, 2026<br>Team of four<br>Plant Simulation</p>
+        </header>
+        <div class="body">
+          <p>We modelled a plant with three production lines and six products, and used the model to decide how many automated guided vehicles (AGVs) it needs.</p>
+          <p>The calculation gave 3.36, so the fleet has 4&nbsp;vehicles. One 8-hour shift then produces 236&nbsp;parts, with the control station busy 92.5% of the time.</p>
+          <p>We also changed the product mix. A slower mix costs 8.5% of the output. A faster mix brings no gain, because the vehicles become the limit.</p>
+          <figure>
+            <a href="images/plant-simulation-model.png"><img src="images/plant-simulation-model.png" width="846" height="562" loading="lazy" alt="Screenshot of the plant simulation model with three production lines and a loop track for the vehicles"></a>
+            <figcaption>The simulation model, with the three production lines on the right and the AGV loop in the middle.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article id="changeover">
+        <header>
+          <h3>Changeover reduction and assembly flow</h3>
+          <p>BSc project, 2024 to 2025<br>Team project<br>SMED, process mapping</p>
+        </header>
+        <div class="body">
+          <p>At the Ezz Dekheila steel plant (EZDK) in Egypt, our team studied a changeover and cut its time by about 72%, using SMED and better tool organisation.</p>
+          <p>At Groupe SEB Egypt, we mapped an appliance assembly process and assessed layout changes to improve the material flow.</p>
+          <p>The plant data belongs to the companies, so I don't show it here.</p>
+        </div>
+      </article>
+
+      <article id="pedestrian-detection">
+        <header>
+          <h3>Pedestrian detection on synthetic images</h3>
+          <p>University of Padova, 2026<br>Team of three<br>YOLOv8, Faster R-CNN, 3D Gaussian Splatting</p>
+        </header>
+        <div class="body">
+          <p>We built a data set of 971&nbsp;images from a 3D Gaussian Splatting scene and trained two detectors on it.</p>
+          <p>YOLOv8n needs 7.2&nbsp;ms per image, about 24 times less than Faster R-CNN, at almost the same accuracy. On the stricter measure (mAP50-95), Faster R-CNN is slightly ahead with 0.87 against 0.83.</p>
+          <p>All images are synthetic, so the detectors still need a test on real streets.</p>
+          <figure>
+            <img src="images/pedestrian-scene.jpg" width="1170" height="615" loading="lazy" alt="Synthetic street scene with a mannequin crossing the road">
+            <figcaption>One of the synthetic scenes.</figcaption>
+          </figure>
+          <figure>
+            <picture>
+              <source srcset="images/detector-comparison-phone.png" media="(max-width: 640px)" width="739" height="635">
+              <img src="images/detector-comparison.png" width="1568" height="441" loading="lazy" alt="Bar charts. Accuracy mAP50: YOLOv8n 0.99, Faster R-CNN 0.98. Time per image: YOLOv8n 7.2 ms, Faster R-CNN 171.5 ms.">
+            </picture>
+          </figure>
+          <p><a href="https://github.com/amr-medh4t/3D-Gaussian-Splats-in-Safety-Critical-Pedestrian-Detection_Ahmed-Mohamed-Zafar">Team repository on GitHub</a></p>
+        </div>
+      </article>
+
+      <article id="buck-converter">
+        <header>
+          <h3>Buck converter control on the test bench</h3>
+          <p>University of Padova, 2026<br>Team of three<br>Oscilloscope, UC3823A control board</p>
+        </header>
+        <div class="body">
+          <p>We tested the voltage control of a buck converter on a UC3823A control board and measured its step response with an oscilloscope.</p>
+          <p>With P control only, the output rises in 140&nbsp;µs but overshoots and rings. With PID control it takes 360&nbsp;µs and the ringing is gone.</p>
+          <p>The measured resonance is 3177&nbsp;rad/s, within 6% of the calculated 3363&nbsp;rad/s.</p>
+          <figure>
+            <picture>
+              <source srcset="images/converter-step-response-phone.png" media="(max-width: 640px)" width="788" height="1160">
+              <img src="images/converter-step-response.png" width="1628" height="564" loading="lazy" alt="Two oscilloscope screens. With PID control the output rises in 360 microseconds without ringing. With P control it rises in 140 microseconds, overshoots and rings.">
+            </picture>
+            <figcaption>Output voltage in yellow, inductor current in purple. The PID screen shows 1&nbsp;ms per division, the P screen 0.5&nbsp;ms.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article id="motor">
+        <header>
+          <h3>DC motor identification</h3>
+          <p>University of Padova, 2026<br>Course lab<br>Quanser QUBE-Servo 2, MATLAB/Simulink</p>
+        </header>
+        <div class="body">
+          <p>I ran 24 test series on a small servo motor, with different amplitudes, offsets and loads, and fitted transfer functions to the measured response.</p>
+          <p>In the run shown here, without a load disk, the motor behaves like a first-order system: 24.5&nbsp;rad/s per volt, with a time constant of 33&nbsp;ms.</p>
+          <figure>
+            <picture>
+              <source srcset="images/motor-identification-phone.png" media="(max-width: 640px)" width="755" height="1052">
+              <img src="images/motor-identification.png" width="1594" height="617" loading="lazy" alt="Gain and phase of the motor from 0.1 to 10 Hz. The measured points follow the fitted first-order model.">
+            </picture>
+            <figcaption>Chirp test with 6&nbsp;V amplitude and 2&nbsp;V offset, and the fitted model.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article id="quadrotor">
+        <header>
+          <h3>Quadrotor state estimation and control</h3>
+          <p>University of Padova, 2026<br>Individual coursework<br>MATLAB</p>
+        </header>
+        <div class="body">
+          <p>I analysed a linearised quadrotor model, designed a dead-beat observer for its state, and compared LQR with PID control.</p>
+          <p>The plot shows the trade-off in the LQR design. Making control effort 100 times cheaper reaches 90% of the step only 0.4&nbsp;s earlier, but the first pitch command becomes 4.6 times larger.</p>
+          <p>These are simulations, not flight tests.</p>
+          <figure>
+            <picture>
+              <source srcset="images/quadrotor-lqr-phone.png" media="(max-width: 640px)" width="755" height="1051">
+              <img src="images/quadrotor-lqr.png" width="1595" height="617" loading="lazy" alt="Position response and pitch command of the quadrotor for five control weights. Cheaper control effort speeds up the response only slightly but needs a much larger first pitch command.">
+            </picture>
+            <figcaption>LQR responses, plotted from the model in my report.</figcaption>
+          </figure>
+          <p><a href="documents/quadrotor-control-summary.pdf">Read the summary (PDF, 4 pages)</a></p>
+        </div>
+      </article>
+
+      <article id="warehouse">
+        <header>
+          <h3>Warehouse simulation in C++</h3>
+          <p>University of Padova, January 2026<br>Individual assignment<br>C++ threads</p>
+        </header>
+        <div class="body">
+          <p>I wrote a multithreaded simulation of a warehouse that feeds one assembly station. Ten AGV threads take jobs from a shared queue, and mutexes and condition variables keep stock and deliveries consistent.</p>
+          <p>The program reports lead time, utilisation and on-time rate. In the sample run, the second order misses its 120-minute target by 9&nbsp;minutes because it waits 57&nbsp;minutes for the station.</p>
+          <figure>
+            <picture>
+              <source srcset="images/simulation-timeline-phone.png" media="(max-width: 640px)" width="750" height="530">
+              <img src="images/simulation-timeline.png" width="1593" height="419" loading="lazy" alt="Timeline of two orders. Order 1 takes 62 minutes. Order 2 waits 57 minutes for the station and takes 129 minutes.">
+            </picture>
+            <figcaption>The two orders of the sample run. Collecting the parts is estimated at 2&nbsp;minutes per part.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section id="experience" class="wrap">
+      <h2>Experience and education</h2>
+      <ol class="timeline">
+        <li>
+          <span class="when">Oct 2025 to early 2028 (expected)</span>
+          <div>
+            <h3>MSc in Mechatronics Engineering, University of Padova</h3>
+            <p>Industrial systems design, embedded systems, linear control, computer vision, power electronics, electric drives and industrial robotics.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Sep 2020 to Jul 2025</span>
+          <div>
+            <h3>BSc in Production Engineering, Alexandria University</h3>
+            <p>Machining, metal forming, machine design, metrology, quality, ergonomics, production planning and industrial automation.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Jun to Jul 2024</span>
+          <div>
+            <h3>Planning and Development Intern, Ezz Dekheila Steel (EZDK)</h3>
+            <p>Line efficiency, production scheduling and logistics support, and KPIs for material flow.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Aug 2024</span>
+          <div>
+            <h3>Supply Chain and Risk Management Intern, UCCD and AmCham Egypt</h3>
+            <p>Material handling, inventory flow and operational risk in manufacturing.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Sep 2022 to Sep 2023</span>
+          <div>
+            <h3>Technical Team Mentor, Mind Cloud rover project</h3>
+            <p>Helped design and assemble autonomous mobile robots, integrate sensors and troubleshoot prototypes, and mentored students.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Aug to Sep 2023</span>
+          <div>
+            <h3>Embedded Systems Intern, Egyptian Engineers Syndicate</h3>
+            <p>Arduino and sensor prototypes for basic automation tasks.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Aug 2022</span>
+          <div>
+            <h3>Internship Trainee, Sidi Kerir Power Plants</h3>
+            <p>Observed SCADA monitoring and maintenance of turbines and generators.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="skills" class="wrap">
+      <h2>Skills and certificates</h2>
+      <dl class="skills">
+        <div><dt>Manufacturing</dt><dd>SMED, 5S, value stream mapping, time studies, layout optimisation, production planning, root cause analysis</dd></div>
+        <div><dt>Mechanical design</dt><dd>SOLIDWORKS, Solid Edge, AutoCAD, ANSYS, 3D printing</dd></div>
+        <div><dt>Simulation and data</dt><dd>Plant Simulation, MATLAB/Simulink, C++ (academic), Python (basic), Power BI, Excel, Minitab</dd></div>
+        <div><dt>Automation</dt><dd>Control design, sensors and actuators, Arduino, embedded systems, oscilloscope testing, PLC fundamentals</dd></div>
+        <div><dt>Certificates</dt><dd>Certified SOLIDWORKS Professional (2025), SOLIDWORKS Sheet Metal, MITx Supply Chain Fundamentals (2024), Istec Vibration Training Category 1+ (valid to 2029), Cisco CyberOps Associate with 120 hours of training (2024), NTI AI Ambassador (2025), HP LIFE Data Science &amp; Analytics (2024)</dd></div>
+        <div><dt>Languages</dt><dd>English (C1), Italian (B1), Arabic (native)</dd></div>
+      </dl>
+    </section>
+
+    <section id="contact" class="wrap contact">
+      <h2>Contact</h2>
+      <p>For an internship, a thesis or a question about a project, write to <a href="mailto:useifessam@outlook.com">useifessam@outlook.com</a> or find me on <a href="https://www.linkedin.com/in/useifessam">LinkedIn</a>.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>© 2026 Youssef Mohamed. All rights reserved. The delta robot is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/yusuf-unipd/portfolio/blob/main/LICENSE.md">Rights and exceptions</a></p>
+  </footer>
+</body>
+</html>
