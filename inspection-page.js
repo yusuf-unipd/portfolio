@@ -21,8 +21,19 @@
   let timer = 0;
 
   // ------------------------------------------------------------------ the test
+  // The next photos are loaded while the visitor looks at this one, so that a slow connection does not disturb the game
+  const ahead = new Map();
+  function loadAhead(from) {
+    for (const { file } of boards.slice(from, from + 3)) {
+      if (ahead.has(file)) continue;
+      ahead.set(file, new Image());
+      ahead.get(file).src = `${FOLDER}${file}.jpg`;
+    }
+  }
+
   function begin() {
     index = -1;
+    loadAhead(0);
     answers = [];
     $("summary").hidden = true;
     $("begin").hidden = true;
@@ -34,13 +45,22 @@
   function next() {
     index++;
     if (index === boards.length) return finish();
+    loadAhead(index + 1);
     const photo = $("photo");
-    $("message").textContent = `Board ${index + 1} of ${boards.length}: ${TYPES[boards[index].type]}`;
+    const board = `Board ${index + 1} of ${boards.length}`;
+    const title = `${board}: ${TYPES[boards[index].type]}`;
+    $("message").textContent = title;
     clearTimeout(timer);
     $("clock").classList.remove("run");
-    photo.classList.remove("hidden");
+    const slow = setTimeout(() => {              // only for a slow connection: the old board must not stay there
+      photo.classList.add("hidden");
+      $("message").textContent = `${board}: the photo is loading.`;
+    }, 200);
     photo.onload = () => {
       photo.onload = null;
+      clearTimeout(slow);
+      photo.classList.remove("hidden");
+      $("message").textContent = title;
       shownAt = performance.now();
       void $("clock").offsetWidth;             // restarts the bar
       $("clock").classList.add("run");
