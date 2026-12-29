@@ -2,7 +2,7 @@
 
 **[Open the website](https://yusuf-unipd.github.io/portfolio/)**
 
-Engineering projects from my BSc in Production Engineering and MSc in Mechatronics: machine design in SOLIDWORKS, PLC programming, simulation and motion control in MATLAB and C++, AI for inspection and fault detection, lean and production planning, and power electronics.
+Engineering projects from my BSc in Production Engineering, my MSc in Mechatronics and my own time: machine design in SOLIDWORKS, PLC programming, simulation and motion control in MATLAB and C++, AI for inspection and fault detection, lean and production planning, and power electronics.
 
 Nine projects run live in the browser:
 
