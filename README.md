@@ -33,7 +33,7 @@ Ten projects run live in the browser:
 | `line-follower-2026.ino` | the new line follower program for the Arduino |
 | `images` | photos, pictures, plots and videos (names ending in `-phone` are shown on small screens) |
 | `documents` | drawings of the gripper, the adapters, the control box and the knife, strength checks, summary of the quadrotor coursework |
-| `Youssef_Mohamed_CV.pdf`, `Youssef_Mohamed_CV_IT.pdf` | CV in English and Italian |
+| `Youssef_Mohamed_CV.pdf` | CV |
 | `LICENSE.md` | who may use what |
 
 To update the CV, replace the PDF and keep the same file name. GitHub Pages publishes every change to the `main` branch.
