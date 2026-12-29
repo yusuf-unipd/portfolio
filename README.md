@@ -25,6 +25,7 @@ Nine projects run live in the browser:
 | `plc.html`, `sheet.html`, `workplace.html`, `inspection.html`, `safety.html`, `planning.html`, `bearing.html`, `rewinder.html`, `fleet.html` | the live pages |
 | `*-model.js`, `plc-runtime.js`, `plc-machine.js`, `plc-program.js` | the calculations of the live pages |
 | `*-page.js`, `simulation.css` | their drawings and controls |
+| `smooth.js`, `plc-worker.js` | long calculations in the background, so that the pictures never stop |
 | `*-data.js` | data for the live pages |
 | `pose` | the pose detection by Google (MediaPipe, Apache 2.0) for the camera check |
 | `images` | pictures, plots and videos (names ending in `-phone` are shown on small screens) |

@@ -134,7 +134,7 @@
         </ul>
         <h3>Automation and simulation</h3>
         <ul class="index">
-          <li><a href="#plc">Packing station with a PLC program</a> <span>12 automatic tests, 18 parts per minute</span></li>
+          <li><a href="#plc">Packing station with a PLC program</a> <span>15 automatic tests, 18 parts per minute</span></li>
           <li><a href="#rewinder">Paper rewinder control</a> <span>3.4&nbsp;t of paper, held within 4% of the target force</span></li>
           <li><a href="#safety">Robot and people in one space</a> <span>when a simple fence is as good as clever protection</span></li>
           <li><a href="#fleet">Driverless vehicle fleet</a> <span>why the formula needs two more vehicles</span></li>
@@ -336,7 +336,8 @@
             <a href="plc.html"><img src="images/plc-station.png" width="1088" height="469" loading="lazy" alt="Side view of the packing station: a gripper holds a part above a belt, one box is half full, and a full box leaves."></a>
             <figcaption>The machine is a separate model. It only sees the outputs of the program and gives back its sensors.</figcaption>
           </figure>
-          <p>Twelve automatic tests check the program with 32&nbsp;minutes of machine time in about one second. They press the emergency stop at different moments, open the door, make a vacuum leak, and press random buttons for 20&nbsp;minutes. I also put typical mistakes into the program to see if the tests find them.</p>
+          <p>Fifteen automatic tests check the program with 50&nbsp;minutes of machine time in about two seconds. They press the emergency stop in the middle of the work, open the door, make vacuum leaks, and press random buttons for 20&nbsp;minutes. I also put typical mistakes into the program to see if the tests find them.</p>
+          <p>One mistake was hidden well: after an emergency stop at a bad moment, the program had forgotten how many parts were in the box, and a part fell on the floor. Now it counts a part at the moment when the vacuum lets go of it. I checked this with 13,800 disturbances at different moments, one or two at a time.</p>
           <dl>
             <div><dt>Parts or boxes missing</dt><dd>the machine waits and goes on alone</dd></div>
             <div><dt>Vacuum leak</dt><dd>it stops with an alarm and waits for the operator</dd></div>

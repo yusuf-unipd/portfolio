@@ -13,24 +13,24 @@
   const nice = (name) => name.charAt(0) + name.slice(1).toLowerCase();
   const nameOf = (number) => Object.keys(STATE).find((name) => STATE[name] === number) || "?";
   const MESSAGES = {
-    STOPPED: "The machine is stopped. Press Reset to bring it to the home position.",
     RESETTING: "The machine moves to its home position.",
     IDLE: "Ready. Press Start.",
     STARTING: "Attention, the machine starts.",
     EXECUTE: "The machine is packing.",
-    SUSPENDED: "Waiting. The machine goes on alone as soon as parts and boxes are there.",
     STOPPING: "Finishing the part in the gripper, then stopping.",
     HOLDING: "Something is wrong. The gripper moves up.",
-    HELD: "Alarm: the vacuum does not hold the part. Repair it, then press Reset.",
     UNHOLDING: "Trying again.",
-    ABORTING: "Stopping at once.",
-    ABORTED: "Everything is off. Make it safe, then press Reset.",
     CLEARING: "Clearing the alarm.",
   };
+  const SHORT = { StartButton: "Start", StopButton: "Stop", ResetButton: "Reset" };
 
   let plant;
   let lastFrame = 0;
   let rest = 0;
+  let shownState = "";                                 // the state on the screen, and the one before
+  let stateBefore = "";
+  let hint = "";                                       // answer to a button that has no effect now
+  let hintUntil = 0;
 
   // ------------------------------------------------------------------ program
   function loadProgram(text, running = true) {
@@ -69,25 +69,64 @@
     $("code").scrollTop = Math.max(0, (number - 8) * parseFloat(getComputedStyle($("code")).lineHeight));
   }
 
+  // The tests run in a worker. If the browser does not allow one (page opened from a file), they run here, one per picture.
+  let worker = null;
+  let testRun = 0;
+
   function runTests() {
-    let results;
-    let speed = 0;
+    const text = $("code").value;
     try {
-      results = MACHINE.runTests($("code").value);
-      speed = MACHINE.speedTest($("code").value);
+      new Plant(text, 1);
     } catch (error) {
       sayCode(error.message, true);
       if (error.line) markLine(error.line);
       return;
     }
-    const passed = results.filter((row) => row.passed).length;
-    sayCode(`${passed} of ${results.length} tests passed. The machine packs ${speed.toFixed(1)} parts per minute.`, passed < results.length);
-    $("testList").replaceChildren(...results.map((row) => {
-      const item = document.createElement("li");
-      item.className = row.passed ? "passed" : "failed";
-      item.textContent = row.passed ? row.name : `${row.name}: ${row.problem}`;
-      return item;
-    }));
+    const total = MACHINE.TESTS.length;
+    const run = ++testRun;                             // a second click starts again and forgets the first run
+    let passed = 0;
+    if (worker) worker.terminate();
+    worker = null;
+    $("testList").replaceChildren();
+    sayCode(`Test 1 of ${total}`);
+
+    const show = ({ row, speed, problem }) => {
+      if (run !== testRun) return;
+      if (problem) sayCode(problem, true);
+      if (row) {
+        if (row.passed) passed++;
+        const item = document.createElement("li");
+        item.className = row.passed ? "passed" : "failed";
+        item.textContent = row.passed ? row.name : `${row.name}: ${row.problem}`;
+        $("testList").append(item);
+        const done = $("testList").children.length;
+        sayCode(`Test ${Math.min(total, done + 1)} of ${total}`);
+      }
+      if (speed !== undefined) sayCode(`${passed} of ${total} tests passed. The machine packs ${speed.toFixed(1)} parts per minute.`, passed < total);
+    };
+
+    const runHere = (index = 0) => requestAnimationFrame(() => {
+      if (run !== testRun) return;
+      if (index < total) {
+        show({ row: MACHINE.runTest(text, index) });
+        runHere(index + 1);
+      } else show({ speed: MACHINE.speedTest(text) });
+    });
+    try {
+      worker = new Worker("plc-worker.js");
+      worker.onmessage = (event) => show(event.data);
+      worker.onerror = (event) => {                    // no worker here: do the tests on the page
+        event.preventDefault();
+        if (run !== testRun) return;
+        worker = null;
+        passed = 0;
+        $("testList").replaceChildren();
+        runHere();
+      };
+      worker.postMessage({ text });
+    } catch (error) {
+      runHere();
+    }
   }
 
   // ------------------------------------------------------------------ inputs, outputs and states
@@ -109,22 +148,57 @@
     return item;
   }));
 
+  // What the operator sees, and what to do next
+  function messageFor(name) {
+    const { faults, crash } = plant.station;
+    if (crash) return `Crash! ${crash} Load a better program.`;
+    if (name === "ABORTED" || name === "ABORTING") {
+      if (faults.emergency) return "Emergency stop: everything is off. Release it, then press Reset.";
+      if (faults.doorOpen) return "The door is open: everything is off. Close it, then press Reset.";
+      return "Safe again. A machine must not start alone: press Reset.";
+    }
+    if (name === "STOPPED") return stateBefore === "ABORTED" ? "The alarm is cleared. Press Reset again to go to the home position." : "Stopped. Press Reset to go to the home position.";
+    if (name === "HELD") return faults.leak ? "Alarm: the vacuum does not hold the part. Repair the leak, then press Reset." : "The leak is repaired. Press Reset to go on.";
+    if (name === "SUSPENDED") return `Waiting for ${faults.noBoxes ? "an empty box" : "parts"}. Then the machine goes on alone.`;
+    return MESSAGES[name] || "";
+  }
+
+  // The button that helps now is filled
+  function nextButton(name) {
+    const { faults } = plant.station;
+    if (faults.emergency || faults.doorOpen) return "";
+    if (name === "ABORTED" || name === "STOPPED" || (name === "HELD" && !faults.leak)) return "reset";
+    return name === "IDLE" ? "start" : "";
+  }
+
+  function whyNoEffect(button, name) {
+    const { faults } = plant.station;
+    if (faults.emergency) return "First release the emergency stop.";
+    if (faults.doorOpen) return "First close the door.";
+    if (button === "StopButton") return "The machine already stands still.";
+    if (button === "ResetButton") return name === "IDLE" ? "The machine is ready. Press Start." : "Reset is not needed now.";
+    return ["ABORTED", "STOPPED", "HELD"].includes(name) ? "Start works only after Reset." : "The machine is already on.";
+  }
+
+  const say = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
+
   function showValues() {
     const name = nameOf(plant.state);
-    $("valState").textContent = nice(name);
-    $("valStep").textContent = plant.plc.get("Step") ?? "–";
-    $("valParts").textContent = plant.station.packed;
-    $("valBoxes").textContent = plant.station.fullBoxes;
-    for (const item of $("states").children) item.classList.toggle("active", item.dataset.state === name);
-    for (const item of $("signals").children) item.classList.toggle("on", plant.plc.get(item.dataset.name) === true);
-    let text = MESSAGES[name] || "";
-    let bad = ["HOLDING", "HELD", "ABORTING", "ABORTED"].includes(name);
-    if (plant.station.crash) {
-      text = `Crash! ${plant.station.crash} Load a better program.`;
-      bad = true;
+    if (name !== shownState) {
+      stateBefore = shownState;
+      shownState = name;
+      hint = "";
+      for (const item of $("states").children) item.classList.toggle("active", item.dataset.state === name);
     }
-    if ($("message").textContent !== text) $("message").textContent = text;
-    $("message").classList.toggle("bad", bad);
+    say("valState", nice(name));
+    say("valStep", String(plant.plc.get("Step") ?? "–"));
+    say("valParts", String(plant.station.packed));
+    say("valBoxes", String(plant.station.fullBoxes));
+    for (const item of $("signals").children) item.classList.toggle("on", plant.plc.get(item.dataset.name) === true);
+    say("message", hint && performance.now() < hintUntil ? hint : messageFor(name));
+    $("message").classList.toggle("bad", Boolean(plant.station.crash) || ["HOLDING", "HELD", "ABORTING", "ABORTED"].includes(name));
+    const next = nextButton(name);
+    for (const id of ["reset", "start", "stop"]) $(id).classList.toggle("next", id === next);
   }
 
   // ------------------------------------------------------------------ drawing
@@ -157,12 +231,13 @@
     g.setLineDash(open ? [9, 7] : []);
     g.strokeRect(X(0.62), Y(1.05), 1.3 * s, 1.05 * s);
     g.setLineDash([]);
-    label(g, open ? "door open" : "door", X(1.89), Y(0.93), open ? COLOUR.red : COLOUR.soft, "right", s);
+    const small = s < 220;                 // on a phone there is only space for the important label
+    if (open || !small) label(g, open ? "door open" : "door", X(1.89), Y(small ? 0.8 : 0.93), open ? COLOUR.red : COLOUR.soft, "right", s);
 
     drawBelt(g, X, Y, s, -0.12, 1.03, BELT_Y, outputs.PartBelt);
     drawBelt(g, X, Y, s, 0.55, 2.5, BOX_Y, outputs.BoxBelt);
     label(g, "parts", X(0.02), Y(BELT_Y - 0.13), COLOUR.soft, "left", s);
-    label(g, "boxes", X(2.42), Y(BOX_Y - 0.1), COLOUR.soft, "right", s);
+    if (!small) label(g, "boxes", X(2.42), Y(BOX_Y - 0.1), COLOUR.soft, "right", s);
 
     // Stop at the end of the part belt
     g.fillStyle = COLOUR.ink;
@@ -271,21 +346,33 @@
   }
 
   // ------------------------------------------------------------------ controls
+  // Every click is one complete press, also two quick ones, and the answer comes at once
   for (const [id, button] of [["reset", "ResetButton"], ["start", "StartButton"], ["stop", "StopButton"]]) {
-    const release = () => { plant.buttons[button] = false; };
     $(id).addEventListener("click", () => {
-      plant.buttons[button] = true;
-      setTimeout(release, 150);
+      const before = plant.state;
+      plant.press(button, 0.03);
+      showValues();
+      if (plant.state === before) {
+        hint = whyNoEffect(button, nameOf(before));
+        hintUntil = performance.now() + 2500;
+        showValues();
+      }
     });
   }
   $("emergency").addEventListener("click", () => {
     const pressed = !plant.station.faults.emergency;
     plant.station.faults.emergency = pressed;
+    hint = "";
     $("emergency").setAttribute("aria-pressed", String(pressed));
-    $("emergency").textContent = pressed ? "Release the emergency stop" : "Emergency stop";
+    $("emergency").textContent = pressed ? "Release" : "Emergency stop";
+    plant.run(0.02);
+    showValues();
   });
   for (const box of document.querySelectorAll("[data-fault]")) {
-    box.addEventListener("change", () => { plant.station.faults[box.dataset.fault] = box.checked; });
+    box.addEventListener("change", () => {
+      plant.station.faults[box.dataset.fault] = box.checked;
+      hint = "";
+    });
   }
   $("load").addEventListener("click", tryToLoad);
   $("tests").addEventListener("click", runTests);

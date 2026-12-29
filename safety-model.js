@@ -204,7 +204,8 @@ const SAFETY = (() => {
     }
   }
 
-  function run(mode, visits, passing, hours = 2, seed = 1, dt = 0.02) {
+  // Some hours of work in small parts: a page can go on drawing between two of them
+  function* runInParts(mode, visits, passing, hours = 2, seed = 1, dt = 0.02) {
     const cell = new Cell(mode);
     cell.person = { ...AWAY };
     const people = new People(visits, passing, seed);
@@ -212,11 +213,19 @@ const SAFETY = (() => {
     for (let i = 0; i < steps; i++) {
       people.step(cell, dt);
       cell.step(dt);
+      if (i % 2000 === 1999) yield;
     }
     return { boxesPerHour: cell.boxes / hours, stopped: cell.stoppedTime / cell.time, closest: cell.closestWhileMoving };
   }
 
-  return { P, ENVELOPE, PATH, FIELDS, AISLE, TASK, STAY, AWAY, safetyDistance, allowedSpeed, Cell, People, run };
+  function run(...options) {
+    const work = runInParts(...options);
+    let part = work.next();
+    while (!part.done) part = work.next();
+    return part.value;
+  }
+
+  return { P, ENVELOPE, PATH, FIELDS, AISLE, TASK, STAY, AWAY, safetyDistance, allowedSpeed, Cell, People, run, runInParts };
 })();
 
 if (typeof module !== "undefined") module.exports = SAFETY;

@@ -38,6 +38,7 @@ VAR
     Alarm : INT := 0;                // 1 = no vacuum, 2 = part lost
     PartsInBox, Boxes : INT;
     StartEdge, StopEdge, ResetEdge : R_TRIG;
+    PartOff : F_TRIG;                // the vacuum has just let go of a part
     WaitTimer, VacuumTimer, ReleaseTimer, StartTimer : TON;
     Safe, Waiting : BOOL;
 END_VAR
@@ -50,6 +51,21 @@ ResetEdge(CLK := ResetButton);
 Safe := EStopOk AND DoorClosed;
 IF NOT Safe AND State <> ABORTED THEN
     State := ABORTING;
+END_IF;
+
+// Stop works in every state in which the machine is on
+IF StopEdge.Q THEN
+    CASE State OF
+        EXECUTE, SUSPENDED: State := STOPPING;       // finish the part first
+        RESETTING, IDLE, STARTING, HOLDING, HELD, UNHOLDING: State := STOPPED;
+    END_CASE;
+END_IF;
+
+// A part that comes off above the box falls into it. Count it here and not in a step:
+// this is also right when an emergency stop or a leak comes in between.
+PartOff(CLK := VacuumOk);
+IF PartOff.Q AND AtBox AND BoxInPlace THEN
+    PartsInBox := PartsInBox + 1;
 END_IF;
 
 CASE State OF
@@ -74,27 +90,24 @@ CASE State OF
             State := RESETTING;
         END_IF;
 
-    RESETTING:                       // home position: up, then to the box, empty the gripper, back
+    RESETTING:                       // home position
         MoveDown := FALSE;
         IF GripperUp AND VacuumOk THEN
-            MoveToBox := TRUE;       // finish a part that is still in the gripper
+            MoveToBox := TRUE;       // a part is still in the gripper: finish it after Start
             Step      := 50;
             State     := IDLE;
         ELSIF GripperUp THEN
             Vacuum    := FALSE;
             MoveToBox := FALSE;
-            BoxBelt   := NOT BoxInPlace;
-            IF AtPick AND BoxInPlace THEN
-                Step  := 10;
+            IF AtPick THEN
+                Step  := 90;         // after Start, look at the box first
                 State := IDLE;
             END_IF;
         END_IF;
 
     IDLE:
         BoxBelt := FALSE;
-        IF StopEdge.Q THEN
-            State := STOPPED;
-        ELSIF StartEdge.Q THEN
+        IF StartEdge.Q THEN
             State := STARTING;
         END_IF;
 
@@ -112,9 +125,7 @@ CASE State OF
         END_IF;
 
     HELD:
-        IF StopEdge.Q THEN
-            State := STOPPED;
-        ELSIF ResetEdge.Q THEN
+        IF ResetEdge.Q THEN
             State := UNHOLDING;
         END_IF;
 
@@ -123,7 +134,7 @@ CASE State OF
         Vacuum    := FALSE;
         MoveToBox := FALSE;
         IF AtPick THEN
-            Step  := 10;
+            Step  := 90;
             State := EXECUTE;
         END_IF;
 
@@ -164,27 +175,25 @@ CASE State OF
                 END_IF;
             60:                      // down into the box
                 MoveDown := TRUE;
-                IF GripperDown THEN Step := 70; END_IF;
+                IF NOT VacuumOk THEN
+                    Alarm := 2;
+                    State := HOLDING;
+                ELSIF GripperDown THEN
+                    Step := 70;
+                END_IF;
             70:                      // let go
                 Vacuum := FALSE;
-                IF ReleaseTimer.Q AND NOT VacuumOk THEN
-                    PartsInBox := PartsInBox + 1;
-                    Step := 80;
-                END_IF;
+                IF ReleaseTimer.Q AND NOT VacuumOk THEN Step := 80; END_IF;
             80:                      // up
                 MoveDown := FALSE;
                 IF GripperUp THEN Step := 90; END_IF;
             90:                      // back, and change a full box at the same time
                 MoveToBox := FALSE;
-                IF PartsInBox >= PARTS_PER_BOX THEN
-                    BoxBelt := TRUE;
-                    IF NOT BoxInPlace THEN
-                        PartsInBox := 0;
-                        Boxes := Boxes + 1;
-                    END_IF;
-                ELSIF BoxInPlace THEN
-                    BoxBelt := FALSE;
+                IF PartsInBox >= PARTS_PER_BOX AND NOT BoxInPlace THEN
+                    PartsInBox := 0;                 // the full box has left
+                    Boxes      := Boxes + 1;
                 END_IF;
+                BoxBelt := PartsInBox >= PARTS_PER_BOX OR NOT BoxInPlace;
                 Waiting := AtPick AND BoxBelt;
                 IF AtPick AND NOT BoxBelt THEN Step := 10; END_IF;
         END_CASE;
@@ -192,12 +201,12 @@ CASE State OF
         // Waiting for more than three seconds is "Suspended", not a fault
         IF State = EXECUTE AND WaitTimer.Q THEN State := SUSPENDED; END_IF;
         IF State = SUSPENDED AND NOT Waiting THEN State := EXECUTE; END_IF;
-        IF StopEdge.Q AND State <> STOPPED THEN State := STOPPING; END_IF;
+        IF State = STOPPING AND WaitTimer.Q THEN State := STOPPED; END_IF;
 END_CASE;
 
 // Timers
 StartTimer(IN := State = STARTING, PT := T#1s);
-WaitTimer(IN := Waiting AND State = EXECUTE, PT := T#3s);
+WaitTimer(IN := Waiting AND (State = EXECUTE OR State = STOPPING), PT := T#3s);
 VacuumTimer(IN := Step = 30 AND State <> HOLDING AND State <> HELD, PT := T#800ms);
 ReleaseTimer(IN := Step = 70, PT := T#200ms);
 

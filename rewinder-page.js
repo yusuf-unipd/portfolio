@@ -127,10 +127,13 @@
       target = lineSpeed();
       phase = "run";
       say("New cores are in. Speeding up.");
-    } else if (phase === "stop" && standing > 12) {
-      running = false;
-      phase = "ready";
-      say("Standing still. The paper is still in one piece.");
+    } else if (phase === "stop") {
+      if (standing > 0.3 && standing - p.dt <= 0.3 && !warned) say("Standing still.");
+      if (standing > 12) {                 // the paper settles after a stop
+        running = false;
+        phase = "ready";
+        say("Standing still. The paper is still in one piece.");
+      }
     } else if (phase === "empty" && standing > 3) {
       running = false;
       say("The reel is empty: 16 km of paper are on the new rolls.");

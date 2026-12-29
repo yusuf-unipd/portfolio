@@ -107,24 +107,49 @@
   }
 
   // ------------------------------------------------------------------ map: every person, every height
-  const MAP = { hands: [0.6, 1.8], person: [1.5, 2.0] };
+  const MAP = { hands: [0.6, 1.8], person: [1.5, 2.0], columns: 30, rows: 20 };
+  const background = SMOOTH.background();
+  let wanted = "";                         // the map belongs to these settings
+  let colours = null;
+
+  // The colours need 600 postures. They are calculated in small parts, and only when the work changes.
+  function* mapColours(work) {
+    const list = [];
+    for (let i = 0; i < MAP.columns; i++) {
+      const hands = MAP.hands[0] + ((i + 0.5) * (MAP.hands[1] - MAP.hands[0])) / MAP.columns;
+      for (let j = 0; j < MAP.rows; j++) {
+        const size = MAP.person[0] + ((j + 0.5) * (MAP.person[1] - MAP.person[0])) / MAP.rows;
+        list.push(TOTAL[score(size, { ...work, hands }).total]);
+      }
+      yield;
+    }
+    return list;
+  }
+
   function drawMap({ person, work }) {
+    const key = [work.reach, work.weight, work.repeated].join();
+    if (key !== wanted) {
+      wanted = key;
+      background(mapColours(work), (list) => {
+        colours = list;
+        drawMap(setting());
+      });
+    }
     const { g, width, height } = prepare($("map"), 0.86);
     const left = 44;
     const right = width - 10;
     const top = 26;
     const bottom = height - 40;
-    const columns = 30;
-    const rows = 20;
+    const { columns, rows } = MAP;
     const X = (hands) => left + ((hands - MAP.hands[0]) / (MAP.hands[1] - MAP.hands[0])) * (right - left);
     const Y = (size) => bottom - ((size - MAP.person[0]) / (MAP.person[1] - MAP.person[0])) * (bottom - top);
     const stepX = (MAP.hands[1] - MAP.hands[0]) / columns;
     const stepY = (MAP.person[1] - MAP.person[0]) / rows;
-    for (let i = 0; i < columns; i++) {
+    for (let i = 0; colours && i < columns; i++) {
       for (let j = 0; j < rows; j++) {
         const hands = MAP.hands[0] + (i + 0.5) * stepX;
         const size = MAP.person[0] + (j + 0.5) * stepY;
-        g.fillStyle = TOTAL[score(size, { ...work, hands }).total];
+        g.fillStyle = colours[i * rows + j];
         g.fillRect(X(hands - stepX / 2), Y(size + stepY / 2), (right - left) / columns + 0.6, (bottom - top) / rows + 0.6);
       }
     }
@@ -224,7 +249,7 @@
     const y = (box.bottom - event.clientY) / scale - 0.05;
     $("reach").value = Math.round(100 * clamp(x - TO_TABLE, LIMITS.reach));
     $("hands").value = Math.round(100 * clamp(y, LIMITS.hands));
-    show();
+    showSoon();
   }
   const handle = $("handle");
   handle.addEventListener("pointerdown", (event) => {
@@ -242,7 +267,17 @@
     $(change[0]).value = Number($(change[0]).value) + change[1];
     show();
   });
-  for (const id of ["person", "hands", "reach", "weight", "repeated"]) $(id).addEventListener("input", show);
+  // One picture is enough, also when a fast mouse sends many changes
+  let waiting = false;
+  function showSoon() {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(() => {
+      waiting = false;
+      show();
+    });
+  }
+  for (const id of ["person", "hands", "reach", "weight", "repeated"]) $(id).addEventListener("input", showSoon);
   $("improve").addEventListener("click", improve);
   window.addEventListener("resize", show);
   show();

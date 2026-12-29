@@ -55,6 +55,17 @@
     showValues();
   }
 
+  // The next sheet of the same kind: the swing of the last move must not disturb the comparison
+  function calmSheet() {
+    cell.sheet.q.fill(0);
+    cell.sheet.v.fill(0);
+    started = stopped = null;
+    lastLoud = -Infinity;
+    largestAfter = 0;
+    reported = "";
+    say(`A new, calm sheet. Press "${$("other").textContent.trim()}".`);
+  }
+
   function showReal() {
     const percent = Number($("real").value);
     $("realOut").textContent = percent === 0 ? "as calculated" : `${Math.abs(percent)}% ${percent < 0 ? "slower" : "faster"}`;
@@ -318,7 +329,11 @@
   $("other").addEventListener("click", () => { if (!measuring) command(otherPlace()); });
   $("measure").addEventListener("click", measure);
   for (const input of document.querySelectorAll('input[name="mode"]')) {
-    input.addEventListener("change", () => { if (!measuring) cell.setControl(chosenMode()); });
+    input.addEventListener("change", () => {
+      if (measuring) return;
+      cell.setControl(chosenMode());
+      if (!cell.moving) calmSheet();
+    });
   }
   for (const id of ["length", "thickness"]) $(id).addEventListener("input", newSheet);
   $("real").addEventListener("input", () => {

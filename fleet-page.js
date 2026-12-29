@@ -23,7 +23,7 @@
   let lastFrame = 0;
   let drawn = {};                          // smoothed position of each vehicle on the screen
   let study = null;                        // results of "Find the right fleet size"
-  let search = 0;                          // number of the running search, a new one stops the old one
+  const background = SMOOTH.background();
 
   // ------------------------------------------------------------------ settings
   function settings() {
@@ -39,7 +39,7 @@
     const o = settings();
     $("vehiclesOut").textContent = o.vehicles;
     $("palletsOut").textContent = o.palletsPerHour;
-    $("peakOut").textContent = o.peak ? `${Math.round(100 * o.peak)}% more pallets` : "none, even flow";
+    $("peakOut").textContent = o.peak ? `${Math.round(100 * o.peak)}% more` : "none, even flow";
     $("speedOut").textContent = `${o.speed.toFixed(1)} m/s`;
     $("fastOut").textContent = TIME_NAMES[Number($("fast").value)];
   }
@@ -277,40 +277,30 @@
   }
 
   // ------------------------------------------------------------------ the right fleet size
-  // Every fleet runs three shifts of eight hours. The work is cut into small pieces, so that
-  // the page stays alive.
+  // Every fleet runs three shifts of eight hours, in small parts, so that the vehicles on the page never stop.
+  function* testFleets(o) {
+    for (const vehicles of study.sizes) {
+      $("chartText").textContent = `Testing ${vehicles} vehicles for three shifts.`;
+      const list = [];
+      for (const seed of [1, 2, 3]) list.push(yield* FLEET.runInParts({ ...o, vehicles, seed }, 8));
+      const row = average(list);
+      study.rows[vehicles] = row;
+      if (row.good && !study.best) study.best = vehicles;
+      drawChart();
+    }
+  }
+
   function findFleet() {
-    const number = ++search;
     const o = settings();
     const formula = FLEET.formula(o).vehicles;
     const first = Math.max(1, formula - 1);
     study = { settings: o, formula, sizes: Array.from({ length: 7 }, (_, i) => first + i), rows: {}, best: null };
-    const jobs = [];
-    for (const vehicles of study.sizes) for (const seed of [1, 2, 3]) jobs.push({ vehicles, seed });
-    const runs = {};
     $("find").disabled = true;
-
-    function next() {
-      if (number !== search) return;
-      const job = jobs.shift();
-      if (!job) {
-        $("find").disabled = false;
-        $("chartText").textContent = chartText();
-        return;
-      }
-      $("chartText").textContent = `Testing ${job.vehicles} vehicles for three shifts.`;
-      const list = runs[job.vehicles] || (runs[job.vehicles] = []);
-      list.push(FLEET.run({ ...o, ...job }, 8));
-      if (list.length === 3) {
-        const row = average(list);
-        study.rows[job.vehicles] = row;
-        if (row.good && !study.best) study.best = job.vehicles;
-        drawChart();
-      }
-      setTimeout(next, 15);
-    }
     drawChart();
-    setTimeout(next, 15);
+    background(testFleets(o), () => {
+      $("find").disabled = false;
+      $("chartText").textContent = chartText();
+    });
   }
 
   function average(list) {
@@ -346,8 +336,9 @@
     const bad = stopped.length > 0;
     let text = busy ? "Busy quarter: more pallets than usual." : "All lines are running.";
     if (bad) {
-      const names = stopped.map((line) => LINES.indexOf(line) + 1).join(" and ");
-      text = `Line ${names} has stopped: there is no place for the next pallet.`;
+      const numbers = stopped.map((line) => LINES.indexOf(line) + 1);
+      const names = numbers.length > 1 ? `${numbers.slice(0, -1).join(", ")} and ${numbers.at(-1)}` : numbers[0];
+      text = `${numbers.length > 1 ? "Lines" : "Line"} ${names} ${numbers.length > 1 ? "have" : "has"} stopped: there is no place for the next pallet.`;
     }
     if (!running) text = "Pause.";
     if ($("message").textContent !== text) $("message").textContent = text;

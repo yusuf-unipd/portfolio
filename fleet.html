@@ -37,7 +37,7 @@
         <div class="sliders">
           <label>Vehicles <output id="vehiclesOut">7</output><input id="vehicles" type="range" min="1" max="14" step="1" value="7"></label>
           <label>Pallets per hour <output id="palletsOut">90</output><input id="pallets" type="range" min="30" max="140" step="10" value="90"></label>
-          <label>Busy quarter of an hour <output id="peakOut">50% more pallets</output><input id="peak" type="range" min="0" max="100" step="10" value="50"></label>
+          <label>Busy quarter of an hour <output id="peakOut">50% more</output><input id="peak" type="range" min="0" max="100" step="10" value="50"></label>
         </div>
         <div class="sliders">
           <label>Speed of the vehicles <output id="speedOut">1.5 m/s</output><input id="speed" type="range" min="0.8" max="2.5" step="0.1" value="1.5"></label>
@@ -59,7 +59,7 @@
 
       <figure>
         <canvas id="chart" width="1080" height="320" role="img" aria-label="Waiting time for each fleet size"></canvas>
-        <figcaption id="chartText"></figcaption>
+        <figcaption id="chartText" class="steady"></figcaption>
       </figure>
     </section>
 
@@ -82,6 +82,7 @@
   </main>
 
   <footer class="wrap"><p>Youssef Mohamed, 2026</p></footer>
+  <script src="smooth.js"></script>
   <script src="fleet-model.js"></script>
   <script src="fleet-page.js"></script>
 </body>

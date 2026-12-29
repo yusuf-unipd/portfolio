@@ -26,8 +26,6 @@
     <section id="simulation" class="sim" aria-label="Packing station">
       <canvas id="machine" width="1080" height="470" role="img" aria-label="Side view of the packing station: parts arrive on a belt, a gripper puts four parts into each box, full boxes leave on a second belt."></canvas>
       <p id="message" class="sim-message" role="status"></p>
-      <ul class="states" id="states" aria-label="States of the machine"></ul>
-
       <div class="sim-controls">
         <fieldset>
           <legend>Operate the machine</legend>
@@ -49,6 +47,7 @@
         </fieldset>
       </div>
 
+      <ul class="states" id="states" aria-label="States of the machine"></ul>
       <dl class="sim-values">
         <div><dt>State</dt><dd id="valState">–</dd></div>
         <div><dt>Step of the gripper</dt><dd id="valStep">–</dd></div>
@@ -60,12 +59,12 @@
 
     <section class="sim">
       <h2>The program</h2>
-      <p>This text is the program that runs above. Change it and load it. The tests check it in one second, with faults and buttons that would take 30&nbsp;minutes on a real machine.</p>
+      <p>This text is the program that runs above. Change it and load it. The tests check it in about two seconds, with faults and buttons that would take 50&nbsp;minutes on a real machine.</p>
       <label class="code-label" for="code">Structured Text, IEC&nbsp;61131-3</label>
       <textarea id="code" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" rows="26"></textarea>
       <div class="buttons">
         <button type="button" class="button" id="load">Load into the PLC</button>
-        <button type="button" class="button plain" id="tests">Run the 12 tests</button>
+        <button type="button" class="button plain" id="tests">Run the 15 tests</button>
         <button type="button" class="button plain" id="original">Original program</button>
       </div>
       <p id="codeMessage" class="sim-message" role="status"></p>
@@ -75,7 +74,7 @@
     <section>
       <h2>Three things to try</h2>
       <ol class="tries">
-        <li><strong>Emergency stop.</strong> Press it, release it, and bring the machine back: Reset, Reset again, then Start. A machine must never start alone.</li>
+        <li><strong>Emergency stop.</strong> Press it at the worst moment, for example while the gripper lets go of a part. Release it and bring the machine back: Reset, Reset again, then Start. The filled button shows what comes next.</li>
         <li><strong>Vacuum leak.</strong> The gripper cannot hold the part. The machine stops with an alarm and waits for you. Repair the leak and press Reset.</li>
         <li><strong>Make a mistake.</strong> In step&nbsp;40, replace <code>IF GripperUp THEN Step := 50; END_IF;</code> with <code>Step := 50;</code> and run the tests. Now the gripper moves sideways while it is still down. <button type="button" class="link" id="mistake">Do it for me</button></li>
       </ol>

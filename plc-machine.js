@@ -27,6 +27,7 @@ const MACHINE = (() => {
       this.packed = 0;
       this.fullBoxes = 0;
       this.lost = 0;
+      this.wrongBoxes = 0;                             // boxes that left without exactly four parts
       this.crash = null;
       this.faults = { noParts: false, noBoxes: false, leak: false, doorOpen: false, emergency: false };
       this.nextPart = 0.5;
@@ -71,8 +72,12 @@ const MACHINE = (() => {
       if (outputs.Air) this.moveGripper(outputs, dt);  // without air the cylinders stay where they are
       this.updateVacuum(outputs, dt);
       if (this.falling) {
+        const { box } = this.falling;
         this.falling.y -= 2.5 * dt;
-        if (this.falling.y < -0.2) this.falling = null;
+        if (box && this.falling.y < 0.2) {             // it lands in the box
+          this.putIn(box);
+          this.falling = null;
+        } else if (this.falling.y < -0.2) this.falling = null;
       }
     }
 
@@ -96,6 +101,12 @@ const MACHINE = (() => {
       if (outputs.BoxBelt) {
         for (const box of this.boxes) box.x += M.boxSpeed * dt;
         if (this.lift > 0.3 && this.slide > 0.6) this.collide("The box belt moved while the gripper was in the box.");
+      }
+      for (const box of this.boxes) {
+        if (!box.left && box.x > M.boxX + 0.05) {
+          box.left = true;
+          if (box.content !== M.partsPerBox) this.wrongBoxes++;
+        }
       }
       this.boxes = this.boxes.filter((box) => box.x < 2.6);
       const last = this.boxes[this.boxes.length - 1];
@@ -131,15 +142,19 @@ const MACHINE = (() => {
       }
       if (this.holding && this.vacuum < 0.5) {         // the part comes off
         this.holding = false;
-        if (this.lift > 0.9 && this.slide > 0.98 && box && box.content < M.partsPerBox) {
-          box.content++;
-          this.packed++;
-          if (box.content === M.partsPerBox) this.fullBoxes++;
-        } else {
-          this.lost++;
-          this.falling = { x: M.pickX + this.slide * (M.boxX - M.pickX), y: 0.67 - this.lift * this.stroke() };
+        const above = this.slide > 0.99 && box && box.content < M.partsPerBox ? box : null;
+        if (above && this.lift > 0.9) this.putIn(above);
+        else {
+          if (!above) this.lost++;
+          this.falling = { x: M.pickX + this.slide * (M.boxX - M.pickX), y: 0.67 - this.lift * this.stroke(), box: above };
         }
       }
+    }
+
+    putIn(box) {
+      box.content++;
+      this.packed++;
+      if (box.content === M.partsPerBox) this.fullBoxes++;
     }
 
     collide(text) {
@@ -189,6 +204,28 @@ const MACHINE = (() => {
   // ------------------------------------------------------------------ acceptance tests
   const STATE = { CLEARING: 1, STOPPED: 2, STARTING: 3, IDLE: 4, SUSPENDED: 5, EXECUTE: 6, STOPPING: 7, ABORTING: 8, ABORTED: 9, HOLDING: 10, HELD: 11, UNHOLDING: 12, RESETTING: 15 };
   const moving = (o) => o.PartBelt || o.BoxBelt || o.Air;
+
+  // A fault comes and goes, then the operator brings the machine back with Reset and Start
+  function interrupt(plant, fault) {
+    const { station } = plant;
+    station.faults[fault] = true;
+    plant.run(0.4 + 2 * station.random());
+    station.faults[fault] = false;
+    for (let k = 0; k < 40 && plant.state !== STATE.EXECUTE; k++) {
+      plant.press(plant.state === STATE.IDLE ? "StartButton" : "ResetButton");
+      plant.run(0.4);
+    }
+  }
+
+  function interruptOften(plant, expect, fault, times) {
+    plant.start();
+    for (let k = 0; k < times; k++) {
+      plant.run(2 + 5 * plant.station.random());
+      interrupt(plant, fault);
+    }
+    expect(plant.station.wrongBoxes === 0, `${plant.station.wrongBoxes} boxes with a wrong number of parts`);
+    expect(plant.station.packed > times / 2, "almost nothing was packed");
+  }
 
   const TESTS = [
     ["Packs at least 17 parts in 60 seconds and loses none", (plant, expect) => {
@@ -315,20 +352,55 @@ const MACHINE = (() => {
         expect(!station.crash, station.crash);
       }
       expect(station.packed > 40, "almost nothing was packed");
+      expect(station.wrongBoxes === 0, `${station.wrongBoxes} boxes with a wrong number of parts`);
+    }],
+    ["100 emergency stops in the middle of the work: no part is lost, every box gets four parts", (plant, expect) => {
+      interruptOften(plant, expect, "emergency", 100);
+      expect(plant.station.lost === 0, `${plant.station.lost} parts lost`);
+    }],
+    ["60 vacuum leaks in the middle of the work: every box still gets four parts", (plant, expect) => {
+      interruptOften(plant, expect, "leak", 60);
+    }],
+    ["Stop works in every state: while it resets, while it starts and while it waits for a box", (plant, expect) => {
+      const stops = (where) => {
+        plant.press("StopButton");
+        plant.run(5);
+        expect(plant.state === STATE.STOPPED && !moving(plant.outputs), `it does not stop while it ${where}`);
+      };
+      plant.start();
+      plant.run(2.4);
+      plant.station.faults.emergency = true;
+      plant.run(0.1);
+      plant.station.faults.emergency = false;
+      plant.press("ResetButton");
+      plant.press("ResetButton", 0.03);
+      stops("resets");
+      plant.press("ResetButton");
+      plant.run(4);
+      plant.press("StartButton");
+      plant.run(0.3);
+      stops("starts");
+      plant.start();
+      plant.station.faults.noBoxes = true;
+      plant.run(40);
+      stops("waits for a box");
     }],
   ];
 
+  function runTest(program, index) {
+    const [name, test] = TESTS[index];
+    const problems = [];
+    const plant = new Plant(program, index + 1);
+    try {
+      test(plant, (fine, text) => { if (!fine && !problems.length) problems.push(text); });
+    } catch (error) {
+      problems.push(error.message);
+    }
+    return { name, passed: problems.length === 0, problem: problems[0] || "", seconds: plant.station.time };
+  }
+
   function runTests(program) {
-    return TESTS.map(([name, test], index) => {
-      const problems = [];
-      const plant = new Plant(program, index + 1);
-      try {
-        test(plant, (fine, text) => { if (!fine && !problems.length) problems.push(text); });
-      } catch (error) {
-        problems.push(error.message);
-      }
-      return { name, passed: problems.length === 0, problem: problems[0] || "", seconds: plant.station.time };
-    });
+    return TESTS.map((test, index) => runTest(program, index));
   }
 
   // Parts per minute without any fault
@@ -341,7 +413,7 @@ const MACHINE = (() => {
     return (plant.station.packed - before) / 2;
   }
 
-  return { M, STATE, TESTS, Station, Plant, runTests, speedTest };
+  return { M, STATE, TESTS, Station, Plant, runTest, runTests, speedTest };
 })();
 
 if (typeof module !== "undefined") module.exports = MACHINE;

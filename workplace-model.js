@@ -31,7 +31,19 @@ const WORKPLACE = (() => {
   }
 
   /* Posture of a person at the workplace. hand: height of the hands above the floor and distance from the table edge. */
+  const known = new Map();                 // postures that were already calculated
   function posture(person, work) {
+    const key = `${person.toFixed(4)} ${work.hands.toFixed(4)} ${work.reach.toFixed(4)}`;
+    let found = known.get(key);
+    if (!found) {
+      if (known.size > 20000) known.clear();
+      found = findPosture(person, work);
+      known.set(key, found);
+    }
+    return found;
+  }
+
+  function findPosture(person, work) {
     const height = person;
     const hand = { x: TO_TABLE + work.reach, y: work.hands - SHOES };
     let best = null;

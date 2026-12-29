@@ -364,14 +364,25 @@ const FLEET = (() => {
     }
   }
 
-  function run(options, hours, dt = 0.25) {
+  // Some hours of work in small parts: a page can go on drawing between two of them
+  function* runInParts(options, hours, dt = 0.25) {
     const simulation = new Simulation(options);
     const steps = Math.round(hours * 3600 / dt);
-    for (let i = 0; i < steps; i++) simulation.step(dt);
+    for (let i = 0; i < steps; i++) {
+      simulation.step(dt);
+      if (i % 500 === 499) yield;
+    }
     return simulation.result();
   }
 
-  return { PLACES, ROADS, LINES, DOCKS, PARKING, LENGTH, NEXT, DEFAULTS, formula, Simulation, run };
+  function run(...options) {
+    const work = runInParts(...options);
+    let part = work.next();
+    while (!part.done) part = work.next();
+    return part.value;
+  }
+
+  return { PLACES, ROADS, LINES, DOCKS, PARKING, LENGTH, NEXT, DEFAULTS, formula, Simulation, run, runInParts };
 })();
 
 if (typeof module !== "undefined") module.exports = FLEET;

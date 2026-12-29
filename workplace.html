@@ -34,7 +34,7 @@
           <figcaption>The same work for people from 150 to 200&nbsp;cm. Green is good, red is bad. The ring is your setting.</figcaption>
         </figure>
       </div>
-      <p id="message" class="sim-message" role="status"></p>
+      <p id="message" class="sim-message long" role="status"></p>
 
       <div class="sim-controls">
         <div class="sliders">
@@ -61,7 +61,7 @@
       <h2>Check your own posture</h2>
       <p>The AI finds your joints in the camera picture and calculates the score. Stand so that the camera sees you from the side or at an angle, at least from the head to the hips. The picture never leaves your computer.</p>
       <canvas id="shot" width="960" height="540" role="img" aria-label="Camera picture with the joints that the AI has found"></canvas>
-      <p id="cameraMessage" class="sim-message" role="status">The AI needs about 20&nbsp;MB. It is loaded when you start the camera or choose a photo.</p>
+      <p id="cameraMessage" class="sim-message long" role="status">The AI needs about 20&nbsp;MB. It is loaded when you start the camera or choose a photo.</p>
       <p class="buttons">
         <button type="button" class="button" id="cameraStart">Start the camera</button>
         <label class="button plain file">Use a photo<input id="photo" type="file" accept="image/*"></label>
@@ -93,6 +93,7 @@
   </main>
 
   <footer class="wrap"><p>Youssef Mohamed, 2026. Pose detection: <a href="pose/NOTICE">MediaPipe</a> by Google, <a href="pose/LICENSE">Apache 2.0</a>.</p></footer>
+  <script src="smooth.js"></script>
   <script src="posture-model.js"></script>
   <script src="workplace-model.js"></script>
   <script src="workplace-page.js"></script>

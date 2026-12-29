@@ -25,7 +25,9 @@
   let pointer = null;                      // where the visitor points at, in metres
   let lastFrame = 0;
   let rest = 0;                            // time that is not simulated yet
-  let results = {};
+  const results = {};
+  const fresh = new Set();                 // bars that belong to the present sliders
+  const background = SMOOTH.background();
 
   const chosenMode = () => document.querySelector('input[name="mode"]:checked').value;
 
@@ -213,15 +215,22 @@
   }
 
   // ------------------------------------------------------------------ comparison of the four kinds
+  function* testModes(visits, passing) {
+    for (const [mode] of MODES) {
+      let sum = 0;
+      for (const seed of [1, 2]) sum += (yield* SAFETY.runInParts(mode, visits, passing, 2, seed)).boxesPerHour;
+      results[mode] = sum / 2;
+      fresh.add(mode);
+      drawChart();
+    }
+  }
+
   function compare() {
     const visits = Number($("visits").value);
     const passing = Number($("passing").value);
-    results = {};
-    for (const [mode] of MODES) {
-      const runs = [1, 2].map((seed) => SAFETY.run(mode, visits, passing, 2, seed));
-      results[mode] = (runs[0].boxesPerHour + runs[1].boxesPerHour) / 2;
-    }
+    fresh.clear();
     drawChart();
+    background(testModes(visits, passing));
     $("chartText").textContent = `Boxes per hour with ${visits} visits to the pallet and ${passing} people who walk past, without your own walks. A visitor stays 15 seconds. After the door is closed, the robot needs 10 seconds to start again.`;
   }
 
@@ -234,7 +243,7 @@
     MODES.forEach(([mode, name], i) => {
       const y = 8 + i * row;
       const value = results[mode];
-      const long = (width - left - 14) * value / full;
+      const long = (width - left - 14) * (value || 0) / full;
       const bar = narrow ? row * 0.42 : row * 0.62;
       const top = narrow ? y + row * 0.5 : y + (row - bar) / 2;
       g.textBaseline = "middle";
@@ -242,8 +251,11 @@
       g.fillStyle = COLOUR.ink;
       g.font = `${mode === cell.mode ? 600 : 400} 14.5px ${FONT}`;
       g.fillText(name, narrow ? left : left - 14, narrow ? y + row * 0.26 : y + row / 2);
+      if (value === undefined) return;     // not calculated yet
+      g.globalAlpha = fresh.has(mode) ? 1 : 0.35;
       g.fillStyle = mode === cell.mode ? COLOUR.accent : "#9fb0ba";
       g.fillRect(left, top, long, bar);
+      g.globalAlpha = 1;
       g.fillStyle = COLOUR.white;
       g.font = `600 14px ${FONT}`;
       g.textAlign = "right";
