@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Youssef Mohamed | Production and mechatronics engineer</title>
-  <meta name="description" content="Projects by Youssef Mohamed, production engineer and MSc Mechatronics student in Padova: robot design in SOLIDWORKS, factory simulation, lean, control and machine vision.">
+  <meta name="description" content="Projects by Youssef Mohamed, production engineer and MSc Mechatronics student in Padova: robot design in SOLIDWORKS, live simulations, fault detection, control and lean production.">
   <link rel="canonical" href="https://yusuf-unipd.github.io/portfolio/">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Youssef Mohamed | Production and mechatronics engineer">
-  <meta property="og:description" content="Robot design in SOLIDWORKS, factory simulation, lean, control and machine vision.">
+  <meta property="og:description" content="Robot design in SOLIDWORKS, live simulations, fault detection, control and lean production.">
   <meta property="og:url" content="https://yusuf-unipd.github.io/portfolio/">
   <meta property="og:image" content="https://yusuf-unipd.github.io/portfolio/images/social-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -50,22 +50,118 @@
       <img class="portrait" src="images/portrait.jpg" width="1000" height="1000" alt="Portrait of Youssef Mohamed">
     </section>
 
+    <section id="live" class="wrap">
+      <h2>Try these in your browser</h2>
+      <ul class="live">
+        <li>
+          <a href="plc.html">
+            <img src="images/live-plc.png" width="960" height="480" loading="lazy" alt="">
+            <strong>A PLC in your browser</strong>
+          </a>
+          <span>Operate a packing station and change its program.</span>
+        </li>
+        <li>
+          <a href="sheet.html">
+            <img src="images/live-sheet.png" width="960" height="480" loading="lazy" alt="">
+            <strong>Move a thin sheet</strong>
+          </a>
+          <span>Drag it fast, and stop it without shaking.</span>
+        </li>
+        <li>
+          <a href="workplace.html">
+            <img src="images/live-workplace.png" width="960" height="480" loading="lazy" alt="">
+            <strong>Set up the workplace</strong>
+          </a>
+          <span>Or let the AI check your own posture.</span>
+        </li>
+        <li>
+          <a href="inspection.html">
+            <img src="images/live-inspection.jpg" width="960" height="480" loading="lazy" alt="">
+            <strong>Can you beat the AI?</strong>
+          </a>
+          <span>Find the defective circuit boards.</span>
+        </li>
+        <li>
+          <a href="safety.html">
+            <img src="images/live-safety.png" width="960" height="480" loading="lazy" alt="">
+            <strong>Walk into the robot cell</strong>
+          </a>
+          <span>See when the robot slows down or stops.</span>
+        </li>
+        <li>
+          <a href="planning.html">
+            <img src="images/live-planning.png" width="960" height="480" loading="lazy" alt="">
+            <strong>Plan the shift</strong>
+          </a>
+          <span>Put ten orders in the best sequence.</span>
+        </li>
+        <li>
+          <a href="bearing.html">
+            <img src="images/live-bearing.png" width="960" height="480" loading="lazy" alt="">
+            <strong>Find the damaged bearing</strong>
+          </a>
+          <span>Listen to eight real motors.</span>
+        </li>
+        <li>
+          <a href="rewinder.html">
+            <img src="images/live-rewinder.png" width="960" height="480" loading="lazy" alt="">
+            <strong>Paper rewinder</strong>
+          </a>
+          <span>Stop 3.4&nbsp;t of paper without breaking it.</span>
+        </li>
+        <li>
+          <a href="fleet.html">
+            <img src="images/live-fleet.png" width="960" height="480" loading="lazy" alt="">
+            <strong>Driverless vehicles</strong>
+          </a>
+          <span>How many does a warehouse need?</span>
+        </li>
+      </ul>
+    </section>
+
     <section id="projects" class="wrap">
-      <h2>Projects</h2>
+      <h2>All projects</h2>
       <p class="note">Team projects are marked. Their results belong to the whole team.</p>
 
-      <ul class="index">
-        <li><a href="#robot-cell">Robot cell for a panel bender</a> <span>197 components and two motion studies</span></li>
-        <li><a href="#control-box">Sheet-metal control box</a> <span>96 components, with flat patterns and drawings</span></li>
-        <li><a href="#delta-robot">Delta robot in SOLIDWORKS</a> <span>120 components, checked for collisions at 20&nbsp;positions</span></li>
-        <li><a href="#factory-simulation">Factory simulation</a> <span>4&nbsp;AGVs for 236&nbsp;parts per shift</span></li>
-        <li><a href="#changeover">Changeover reduction</a> <span>about 72% less changeover time in a steel plant</span></li>
-        <li><a href="#pedestrian-detection">Pedestrian detection</a> <span>24 times faster at almost the same accuracy</span></li>
-        <li><a href="#buck-converter">Buck converter control</a> <span>no ringing with PID, measured on the bench</span></li>
-        <li><a href="#motor">DC motor identification</a> <span>24 test series on a real servo motor</span></li>
-        <li><a href="#quadrotor">Quadrotor control</a> <span>speed against control effort, simulated in MATLAB</span></li>
-        <li><a href="#warehouse">Warehouse simulation in C++</a> <span>10 AGV threads feeding one assembly station</span></li>
-      </ul>
+      <div class="groups">
+        <h3>Machine design</h3>
+        <ul class="index">
+          <li><a href="#robot-cell">Robot cell for a panel bender</a> <span>197 components and two motion studies</span></li>
+          <li><a href="#light-adapter">Light gripper adapter</a> <span>38% lighter, with a check of strength and fatigue</span></li>
+          <li><a href="#drawing-check">Drawing checker</a> <span>compares a drawing with its 3D model in seconds</span></li>
+          <li><a href="#control-box">Sheet-metal control box</a> <span>96 components, with flat patterns and drawings</span></li>
+          <li><a href="#delta-robot">Delta robot in SOLIDWORKS</a> <span>120 components, checked for collisions at 20&nbsp;positions</span></li>
+        </ul>
+        <h3>Automation and simulation</h3>
+        <ul class="index">
+          <li><a href="#plc">Packing station with a PLC program</a> <span>12 automatic tests, 18 parts per minute</span></li>
+          <li><a href="#rewinder">Paper rewinder control</a> <span>3.4&nbsp;t of paper, held within 4% of the target force</span></li>
+          <li><a href="#safety">Robot and people in one space</a> <span>when a simple fence is as good as clever protection</span></li>
+          <li><a href="#fleet">Driverless vehicle fleet</a> <span>why the formula needs two more vehicles</span></li>
+          <li><a href="#factory-simulation">Factory simulation</a> <span>4&nbsp;AGVs for 236&nbsp;parts per shift</span></li>
+          <li><a href="#warehouse">Warehouse simulation in C++</a> <span>10 AGV threads feeding one assembly station</span></li>
+        </ul>
+        <h3>Data and AI</h3>
+        <ul class="index">
+          <li><a href="#inspection">Visual inspection with AI</a> <span>82% of the defects found, learned from good parts only</span></li>
+          <li><a href="#bearing">Bearing fault detection</a> <span>physics first, then AI: 87% instead of 72%</span></li>
+          <li><a href="#pedestrian-detection">Pedestrian detection</a> <span>24 times faster at almost the same accuracy</span></li>
+        </ul>
+        <h3>Lean, planning and ergonomics</h3>
+        <ul class="index">
+          <li><a href="#changeover">Changeover reduction</a> <span>about 72% less changeover time in a steel plant</span></li>
+          <li><a href="#ergonomics">A workplace for everybody</a> <span>the best height for small and tall people, and an AI that sees bad postures</span></li>
+          <li><a href="#planning">Production planning</a> <span>the best of 3.6&nbsp;million sequences halves the lost time</span></li>
+        </ul>
+        <h3>Motion, control and energy</h3>
+        <ul class="index">
+          <li><a href="#sheet">Fast moves without shaking</a> <span>a thin sheet is calm after 2&nbsp;seconds instead of 6</span></li>
+          <li><a href="#heat-pump">Smart heat pump</a> <span>13% lower cost with real weather and prices</span></li>
+          <li><a href="#quadrotor">Quadrotor control</a> <span>speed against control effort, simulated in MATLAB</span></li>
+          <li><a href="#buck-converter">Buck converter control</a> <span>no ringing with PID, measured on the bench</span></li>
+          <li><a href="#motor">DC motor identification</a> <span>24 test series on a real servo motor</span></li>
+        </ul>
+      </div>
 
       <article id="robot-cell">
         <header>
@@ -119,6 +215,51 @@
           </figure>
           <p>It is a design concept. The robot, the machine and the sensors are simplified. Only the gripper has a strength check, without fatigue and without a crash. It is not an official FANUC or Salvagnini model.</p>
           <p><a href="documents/gripper-assembly-drawing.pdf">Assembly drawing of the gripper (PDF)</a><br><a href="documents/gripper-adapter-drawing.pdf">Drawing of the gripper adapter (PDF)</a><br><a href="documents/gripper-strength-check.pdf">First strength check of the gripper (PDF, 1 page)</a></p>
+        </div>
+      </article>
+
+      <article id="light-adapter">
+        <header>
+          <h3>Light gripper adapter</h3>
+          <p>Personal project<br>December 2026<br>SOLIDWORKS Simulation</p>
+        </header>
+        <div class="body">
+          <p>The gripper of my robot cell hangs on a welded aluminium adapter. The first version was much stronger than needed. I simulated it and redesigned it: 3.3&nbsp;kg instead of 5.3&nbsp;kg.</p>
+          <figure>
+            <picture>
+              <source srcset="images/adapter-stress-phone.jpg" media="(max-width: 640px)" width="900" height="1386">
+              <img src="images/adapter-stress.jpg" width="1700" height="696" loading="lazy" alt="Stress in both versions at three times the load. The first version stays below 25 megapascal, the light version below 35.">
+            </picture>
+            <figcaption>Stress at three times the weight of the gripper. Bending is drawn 150&nbsp;times larger.</figcaption>
+          </figure>
+          <p>Even then, the light version uses only a third of the allowed stress. But a robot repeats its move hundreds of thousands of times a year, and welds get tired. With simple fillet welds, my estimate for the light version is only 0.1&nbsp;million moves. With full penetration welds it is 1.9&nbsp;million, about six years in two shifts. So I changed the welds, not only the thickness.</p>
+          <p>It is a design study. Real load cycles, a crash and distortion from welding are not checked.</p>
+          <p><a href="documents/light-gripper-adapter-report.pdf">Results and method (PDF, 1 page)</a><br><a href="documents/light-gripper-adapter-drawing.pdf">Drawing of the light adapter (PDF)</a></p>
+        </div>
+      </article>
+
+
+      <article id="drawing-check">
+        <header>
+          <h3>Drawing checker</h3>
+          <p>Personal project<br>December 2026<br>SOLIDWORKS, VBA</p>
+        </header>
+        <div class="body">
+          <p>Before a drawing goes to production, somebody checks it. Many corrections are simple: a hole without a size, 4x instead of 6x, an empty date. I wrote a SOLIDWORKS macro that looks for them. It compares the drawing with the 3D model and shows every place to look at in a picture of the sheet.</p>
+          <p>To test it, I planted 54 mistakes in copies of my drawings and of one part. The first version missed two of the first 40, and I corrected it until it found all of them. Then I checked seven of my drawings as they were. It found nine real mistakes that nobody had noticed.</p>
+          <figure>
+            <picture>
+              <source srcset="images/drawing-check-phone.png" media="(max-width: 640px)" width="960" height="730">
+              <img src="images/drawing-check.png" width="1832" height="1322" loading="lazy" alt="Drawing of the gripper adapter with eleven numbered red rings, for example at two holes without a size, at two texts on top of each other and at the empty date in the title block.">
+            </picture>
+            <figcaption>A drawing with ten planted mistakes. Rings 9 and 10 are holes without a size, 5 shows two texts on top of each other, 3 is a size typed by hand that does not fit the model.</figcaption>
+          </figure>
+          <dl>
+            <div><dt>17 checks</dt><dd>holes, threads and their positions, overall sizes, title block, balloons, texts that cannot be read, scales and views</dd></div>
+            <div><dt>Time</dt><dd>3 to 9&nbsp;seconds per drawing, or a whole folder in one run</dd></div>
+            <div><dt>What was slow</dt><dd>one SOLIDWORKS call needed 280&nbsp;seconds for a large assembly; another call gives the same lines in one second</dd></div>
+          </dl>
+          <p>The SOLIDWORKS add-in Design Checker already covers some of these checks. New here is the comparison with the 3D model. The macro does not find missing radii or a wrong fit, and a person still has to look at every finding.</p>
         </div>
       </article>
 
@@ -184,6 +325,97 @@
         </div>
       </article>
 
+      <article id="plc">
+        <header>
+          <h3>Packing station with a PLC program</h3>
+          <p>Personal project<br>December 2026<br>Structured Text, PackML</p>
+        </header>
+        <div class="body">
+          <p>A gripper puts four parts into each box. I wrote the control program in Structured Text, a language for PLCs, with the states of PackML, the standard for packaging machines. The program runs in the browser, together with a model of the machine.</p>
+          <figure>
+            <a href="plc.html"><img src="images/plc-station.png" width="1088" height="469" loading="lazy" alt="Side view of the packing station: a gripper holds a part above a belt, one box is half full, and a full box leaves."></a>
+            <figcaption>The machine is a separate model. It only sees the outputs of the program and gives back its sensors.</figcaption>
+          </figure>
+          <p>Twelve automatic tests check the program with 32&nbsp;minutes of machine time in about one second. They press the emergency stop at different moments, open the door, make a vacuum leak, and press random buttons for 20&nbsp;minutes. I also put typical mistakes into the program to see if the tests find them.</p>
+          <dl>
+            <div><dt>Parts or boxes missing</dt><dd>the machine waits and goes on alone</dd></div>
+            <div><dt>Vacuum leak</dt><dd>it stops with an alarm and waits for the operator</dd></div>
+            <div><dt>Emergency stop or open door</dt><dd>belts and air are off within one cycle of 10&nbsp;ms, and it never starts again alone</dd></div>
+            <div><dt>Speed</dt><dd>18&nbsp;parts per minute</dd></div>
+          </dl>
+          <p>The program has not run on a real PLC yet. A real emergency stop also needs safety hardware.</p>
+          <p class="buttons"><a class="button" href="plc.html">Operate the machine</a></p>
+        </div>
+      </article>
+
+      <article id="rewinder">
+        <header>
+          <h3>Paper rewinder control</h3>
+          <p>Personal project<br>December 2026<br>MATLAB, Simulink</p>
+        </header>
+        <div class="body">
+          <p>A rewinder turns a big paper reel into smaller rolls. The motor of the big reel has to hold the paper back with a constant force. That is hard, because the reel weighs 3.4&nbsp;t at the start and almost nothing at the end.</p>
+          <p>I modelled the machine and compared four ways to control the motor. If the torque only follows the diameter, the heavy reel keeps turning when the machine stops. Up to 4&nbsp;m of paper hang loose, and the paper breaks when the motor pulls it tight again. With a load cell and an adaptive controller, the force stays within 4% of the target.</p>
+          <figure>
+            <picture>
+              <source srcset="images/rewinder-start-stop-phone.png" media="(max-width: 640px)" width="934" height="1294">
+              <img src="images/rewinder-start-stop.png" width="1749" height="1158" loading="lazy" alt="Line speed and paper tension during one start and one stop. Without inertia compensation the tension doubles during the start and falls to zero during the stop. With the adaptive controller it stays at 300 newton per metre.">
+            </picture>
+            <figcaption>One start and one stop with a full reel. The target is 300&nbsp;N/m.</figcaption>
+          </figure>
+          <dl>
+            <div><dt>Whole reel</dt><dd>16&nbsp;km of paper in 30&nbsp;minutes, within 15% of the target even during a fast stop</dd></div>
+            <div><dt>Critical speed</dt><dd>a reel that is not round shakes the paper most at 507&nbsp;m/min; the controller makes this swing five times smaller</dd></div>
+            <div><dt>Checks</dt><dd>energy balance, paper length, and a second model in Simulink with the same result</dd></div>
+            <div><dt>PLC code</dt><dd>the controller is exported as SCL for Siemens PLCs, not tested on a PLC yet</dd></div>
+          </dl>
+          <p>The data are typical values, and some are my assumptions. The model has not been compared with a real machine yet.</p>
+          <p class="buttons"><a class="button" href="rewinder.html">Try the live simulation</a></p>
+        </div>
+      </article>
+
+      <article id="safety">
+        <header>
+          <h3>Robot and people in one space</h3>
+          <p>Personal project<br>December 2026<br>JavaScript, ISO/TS 15066</p>
+        </header>
+        <div class="body">
+          <p>Every robot needs protection for people, but every stop costs output. I compared four ways to protect a robot that puts boxes on a pallet: a fence, a laser scanner with one field, a scanner with two fields, and a robot whose speed follows the distance to the person.</p>
+          <p>I expected the clever solution to win. But with few visits, the simple fence is just as good, and it needs the least space. When people come to the pallet 20&nbsp;times an hour, the robot whose speed follows the distance moves 8% more boxes. A single scanner field is the worst choice here, because everybody who walks past stops the robot.</p>
+          <figure>
+            <picture>
+              <source srcset="images/robot-safety-phone.png" media="(max-width: 640px)" width="777" height="756">
+              <img src="images/robot-safety.png" width="1575" height="700" loading="lazy" alt="Line chart. Without visits, fence and distance control both reach 549 boxes per hour. With 40 visits per hour, distance control reaches 459, the fence 382, the scanner with two fields 374 and the scanner with one field 322.">
+            </picture>
+            <figcaption>Boxes per hour when 60&nbsp;people per hour also walk past the cell.</figcaption>
+          </figure>
+          <p>The safety distance follows ISO/TS&nbsp;15066. At 2&nbsp;m/s the robot needs 3.2&nbsp;m to stop in time, at 0.5&nbsp;m/s only 1.9&nbsp;m. In 1,200&nbsp;simulated worst cases, the robot always stood still before the person could reach it.</p>
+          <p>The robot and all times are typical values that I chose. A real cell needs a risk assessment and measured stopping times.</p>
+          <p class="buttons"><a class="button" href="safety.html">Walk into the robot cell</a></p>
+        </div>
+      </article>
+
+      <article id="fleet">
+        <header>
+          <h3>Driverless vehicle fleet</h3>
+          <p>Personal project<br>December 2026<br>JavaScript</p>
+        </header>
+        <div class="body">
+          <p>How many driverless vehicles does a warehouse need? The textbook formula works with average values. After our team project in Plant Simulation, I wanted to see what happens on a normal day, when pallets do not come evenly.</p>
+          <p>For 90&nbsp;pallets per hour, the formula gives 7&nbsp;vehicles. In my simulation, some pallets then wait almost 6&nbsp;minutes, and now and then a production line has to stop. With 9&nbsp;vehicles it works.</p>
+          <p>The reason is variation, not traffic or charging. When the pallets are spread evenly over the hour, 7&nbsp;vehicles are almost enough. Levelling the flow does nearly as much as buying two more vehicles.</p>
+          <figure>
+            <picture>
+              <source srcset="images/fleet-sizing-phone.png" media="(max-width: 640px)" width="777" height="987">
+              <img src="images/fleet-sizing.png" width="1575" height="662" loading="lazy" alt="Bar charts. Waiting time falls from 5.8 minutes with 7 vehicles to 2.7 minutes with 9. With 7 vehicles, an even flow reduces the waiting time from 5.8 to 3.3 minutes, while charging and traffic change almost nothing.">
+            </picture>
+            <figcaption>Time in which 19 of 20&nbsp;pallets are picked up, mean of ten shifts.</figcaption>
+          </figure>
+          <p>With one vehicle that always has work, the simulation and the formula give the same trip time, 242&nbsp;s. The floor plan is my own, and people, forklifts and breakdowns are not included.</p>
+          <p class="buttons"><a class="button" href="fleet.html">Try the live simulation</a></p>
+        </div>
+      </article>
+
       <article id="factory-simulation">
         <header>
           <h3>Factory simulation and AGV fleet sizing</h3>
@@ -200,15 +432,62 @@
         </div>
       </article>
 
-      <article id="changeover">
+      <article id="warehouse">
         <header>
-          <h3>Changeover reduction and assembly flow</h3>
-          <p>BSc project, 2024 to 2025<br>Team project<br>SMED, process mapping</p>
+          <h3>Warehouse simulation in C++</h3>
+          <p>University of Padova, January 2026<br>Individual assignment<br>C++ threads</p>
         </header>
         <div class="body">
-          <p>At the Ezz Dekheila steel plant (EZDK) in Egypt, our team studied a changeover and cut its time by about 72%, using SMED and better tool organisation.</p>
-          <p>At Groupe SEB Egypt, we mapped an appliance assembly process and assessed layout changes to improve the material flow.</p>
-          <p>The plant data belongs to the companies, so I don't show it here.</p>
+          <p>I wrote a multithreaded simulation of a warehouse that feeds one assembly station. Ten AGV threads take jobs from a shared queue, and mutexes and condition variables keep stock and deliveries consistent.</p>
+          <p>The program reports lead time, utilisation and on-time rate. In the sample run, the second order misses its 120-minute target by 9&nbsp;minutes because it waits 57&nbsp;minutes for the station.</p>
+          <figure>
+            <picture>
+              <source srcset="images/simulation-timeline-phone.png" media="(max-width: 640px)" width="750" height="530">
+              <img src="images/simulation-timeline.png" width="1593" height="419" loading="lazy" alt="Timeline of two orders. Order 1 takes 62 minutes. Order 2 waits 57 minutes for the station and takes 129 minutes.">
+            </picture>
+            <figcaption>The two orders of the sample run. Collecting the parts is estimated at 2&nbsp;minutes per part.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article id="inspection">
+        <header>
+          <h3>Visual inspection with AI</h3>
+          <p>Personal project<br>December 2026<br>MATLAB, deep learning</p>
+        </header>
+        <div class="body">
+          <p>In a factory, good parts are easy to collect, but defects are rare and always look different. So I built an inspection for circuit boards that learns from good boards only. Then it says how unusual a new board is, and where.</p>
+          <p>In my test with 802&nbsp;boards, it finds 82% of the defective ones and rejects 3.5% of the good ones. A simple comparison with an average picture finds only 42%. In 96% of the cases it found, it points at the real defect. And it does not need much: 100&nbsp;good boards are enough.</p>
+          <figure>
+            <picture>
+              <source srcset="images/inspection-examples-phone.jpg" media="(max-width: 640px)" width="896" height="1152">
+              <img src="images/inspection-examples.jpg" width="1600" height="514" loading="lazy" alt="Four circuit boards with a defect. The heat map of the AI is brightest at the melted pin, the scratches, the bent pin and the dirty connector, where the real defects are marked.">
+            </picture>
+            <figcaption>Top: what the AI finds unusual. Bottom: the real defect. Photos: VisA data set, Zou et&nbsp;al. 2022, CC&nbsp;BY&nbsp;4.0.</figcaption>
+          </figure>
+          <p>Its weak point is missing parts. It finds only two of three, because an empty place looks like normal board. A real line would need an extra check for that, and its own camera and light.</p>
+          <p class="buttons"><a class="button" href="inspection.html">Can you beat the AI?</a></p>
+        </div>
+      </article>
+
+      <article id="bearing">
+        <header>
+          <h3>Bearing fault detection</h3>
+          <p>Personal project<br>December 2026<br>MATLAB, machine learning</p>
+        </header>
+        <div class="body">
+          <p>A damaged ball bearing gives a small shock each time a ball rolls over the damage. I looked for this rhythm in 48&nbsp;real vibration recordings from Case Western Reserve University.</p>
+          <p>The physics alone, without any training, finds the damaged part in 24 of 44&nbsp;recordings. It is never wrong, but in the other 20 it sees no clear sign. A machine learning model can help there, and in the usual test it looks almost perfect. When the damage has a size that it has never seen, it falls to 72%. If the physics decides first, the result is 87%.</p>
+          <figure>
+            <picture>
+              <source srcset="images/bearing-test-phone.png" media="(max-width: 640px)" width="795" height="808">
+              <img src="images/bearing-test.png" width="1699" height="788" loading="lazy" alt="Correct answers: almost 100 percent when pieces are mixed at random, 72 percent for a new damage size with AI only, 87 percent for a new damage size when physics decides first.">
+            </picture>
+            <figcaption>The usual test mixes pieces of the same recordings. That is too easy, because in a factory the damage is always new.</figcaption>
+          </figure>
+          <p>I also found that the healthy recordings have a different sampling rate than listed. Without a correction, a model could learn the wrong thing.</p>
+          <p>The recordings come from one motor in a laboratory, with damage made on purpose. A real machine still needs its own data.</p>
+          <p class="buttons"><a class="button" href="bearing.html">Find the damaged bearing yourself</a></p>
         </div>
       </article>
 
@@ -232,6 +511,128 @@
             </picture>
           </figure>
           <p><a href="https://github.com/amr-medh4t/3D-Gaussian-Splats-in-Safety-Critical-Pedestrian-Detection_Ahmed-Mohamed-Zafar">Team repository on GitHub</a></p>
+        </div>
+      </article>
+
+      <article id="changeover">
+        <header>
+          <h3>Changeover reduction and assembly flow</h3>
+          <p>BSc project, 2024 to 2025<br>Team project<br>SMED, process mapping</p>
+        </header>
+        <div class="body">
+          <p>At the Ezz Dekheila steel plant (EZDK) in Egypt, our team studied a changeover and cut its time by about 72%, using SMED and better tool organisation.</p>
+          <p>At Groupe SEB Egypt, we mapped an appliance assembly process and assessed layout changes to improve the material flow.</p>
+          <p>The plant data belongs to the companies, so I don't show it here.</p>
+        </div>
+      </article>
+
+      <article id="ergonomics">
+        <header>
+          <h3>A workplace for everybody</h3>
+          <p>Personal project<br>December 2026<br>Python, AI, RULA</p>
+        </header>
+        <div class="body">
+          <p>How high should a workbench be, and how far away may the parts lie? I built a digital person who bends and reaches like real people, and judged every posture with RULA, a common method in industry.</p>
+          <p>On a normal workbench, with the hands at 85&nbsp;cm, almost nobody gets the best score. At 105&nbsp;cm everybody does, small and tall people, if the parts lie 20&nbsp;cm from the edge. With parts 40&nbsp;cm away, no height helps everybody. So the first step costs nothing: move the parts closer.</p>
+          <p>The second part is an AI that sees a person with one normal camera and gives the score live, in the browser.</p>
+          <figure>
+            <picture>
+              <source srcset="images/ergonomics-phone.png" media="(max-width: 640px)" width="960" height="1440">
+              <img src="images/ergonomics.png" width="1800" height="780" loading="lazy" alt="Left: share of workers with the best score for each height of the hands. With parts 20 or 30 centimetres from the edge it reaches 100 percent near 110 centimetres. With 40 centimetres it stays below 60 percent. Right: trunk angle from the AI against motion capture, close to the diagonal.">
+            </picture>
+            <figcaption>Left: who gets the best score? Right: the AI against motion capture, for six people it had never seen.</figcaption>
+          </figure>
+          <dl>
+            <div><dt>Digital person</dt><dd>takes the posture with the least effort, learned from motion capture; the trunk angle of new people is right within 5&nbsp;degrees on average</dd></div>
+            <div><dt>Test of the camera</dt><dd>3,934&nbsp;pictures of 12&nbsp;people at work; the score is at most one point wrong in 88% of them, and most mistakes come from the neck</dd></div>
+            <div><dt>Privacy</dt><dd>the picture never leaves the computer; in a company, the workers have to agree first</dd></div>
+          </dl>
+          <p>RULA is a quick check and does not replace a risk assessment. The test data come from the public COMFI dataset.</p>
+          <p class="buttons"><a class="button" href="workplace.html">Set up a workplace</a> <a class="button plain" href="workplace.html#camera">Check your own posture</a></p>
+        </div>
+      </article>
+
+      <article id="planning">
+        <header>
+          <h3>Production planning</h3>
+          <p>Personal project<br>December 2026<br>JavaScript, dynamic programming</p>
+        </header>
+        <div class="body">
+          <p>Ten orders run on one filling line, and every change of colour or bottle costs time. From light to dark is quick, from dark to light the line must be cleaned. What helps more, a better sequence or shorter changeovers?</p>
+          <p>I planned 200&nbsp;random days. The best of all 3.6&nbsp;million sequences halves the lost time. But when each changeover is 72% shorter, as our team achieved with SMED in a steel plant, even the first sequence loses less time than the best plan before. So I would first shorten the changeovers, then plan.</p>
+          <figure>
+            <picture>
+              <source srcset="images/shift-planning-phone.png" media="(max-width: 640px)" width="770" height="686">
+              <img src="images/shift-planning.png" width="1567" height="605" loading="lazy" alt="Bar chart of minutes lost per shift. With today's changeovers: 241 minutes in the order they came in, 167 with a simple rule, 116 with the best sequence. With changeovers 72 percent shorter: 68, 47 and 32 minutes.">
+            </picture>
+            <figcaption>Mean of 200&nbsp;random days with ten orders. The line and its times are my own example.</figcaption>
+          </figure>
+          <p class="buttons"><a class="button" href="planning.html">Plan the shift yourself</a></p>
+        </div>
+      </article>
+
+      <article id="sheet">
+        <header>
+          <h3>Fast moves without shaking</h3>
+          <p>Personal project<br>December 2026<br>C++, MATLAB, Simulink</p>
+        </header>
+        <div class="body">
+          <p>A robot carries a steel sheet, 2&nbsp;m long and 1&nbsp;mm thick. When it stops quickly, the ends of the sheet swing by 72&nbsp;mm to both sides. The simple solution is a slow move: 6&nbsp;seconds for 1.5&nbsp;m.</p>
+          <p>I wrote a motion controller in C++ that splits every move into three parts. Each part starts half a swing after the one before, so the swing of one part cancels the swing of the others. Now the sheet is calm after 2&nbsp;seconds. The robot also learns: it measures its first move and corrects a digital twin of the sheet with it. The twin then finds the best way to move this sheet, in 1.6&nbsp;seconds.</p>
+          <figure>
+            <picture>
+              <source srcset="images/thin-sheet-phone.png" media="(max-width: 640px)" width="940" height="1313">
+              <img src="images/thin-sheet.png" width="1767" height="1157" loading="lazy" alt="Speed of the robot and swing of the sheet corner over eight seconds. After the fast move the corner keeps swinging by about 70 millimetres. The slow move takes six seconds. With the input shaper the robot stops after two seconds and the sheet stays calm.">
+            </picture>
+            <figcaption>One move with three controllers. In the green band the next step can start.</figcaption>
+          </figure>
+          <dl>
+            <div><dt>Random sheets</dt><dd>100&nbsp;sheets with different thickness, damping and suction cups: all calm with the digital twin, 25 with a simple shaper</dd></div>
+            <div><dt>Motion controller</dt><dd>one million random moves without exceeding a limit; about 1.3&nbsp;microseconds for a new plan, also while the axis is moving</dd></div>
+            <div><dt>Fastest move</dt><dd>I solved 200&nbsp;moves again with linear programming, and it never found a faster one</dd></div>
+            <div><dt>Sheet model</dt><dd>my own finite element program, checked with published values and with SOLIDWORKS</dd></div>
+          </dl>
+          <p>So far this is a simulation. The limits of the robot, the damping and the suction cups are my assumptions.</p>
+          <p class="buttons"><a class="button" href="sheet.html">Try the live simulation</a></p>
+        </div>
+      </article>
+
+      <article id="heat-pump">
+        <header>
+          <h3>Smart heat pump</h3>
+          <p>Personal project<br>December 2026<br>MATLAB, optimisation</p>
+        </header>
+        <div class="body">
+          <p>A heat pump is more efficient in warm hours, and electricity has a different price every hour. A house can store heat in its floor. So I let a program plan the heating of a house in Vicenza, with the real weather and prices of 2025.</p>
+          <p>Every hour it finds the cheapest plan that keeps the rooms between 20 and 22&nbsp;°C. Over the heating season, it costs 13% less than a normal heating curve. I expected the prices to matter most. But 10% come from the weather, and only 3% from the prices.</p>
+          <figure>
+            <picture>
+              <source srcset="images/heat-pump-phone.png" media="(max-width: 640px)" width="945" height="1267">
+              <img src="images/heat-pump.png" width="1822" height="1111" loading="lazy" alt="Electricity price, electric power and room temperature on 18 to 20 January 2025. When the price rises to 0.29 euro per kilowatt hour on Monday morning and evening, the planned heating is off.">
+            </picture>
+            <figcaption>On Monday the price rises twice. The plan heats before and between the peaks.</figcaption>
+          </figure>
+          <p>With errors in the weather forecast, the result is almost the same, because the program plans again every hour. The house and the heat pump are typical values that I chose, not measurements.</p>
+        </div>
+      </article>
+
+      <article id="quadrotor">
+        <header>
+          <h3>Quadrotor state estimation and control</h3>
+          <p>University of Padova, 2026<br>Individual coursework<br>MATLAB</p>
+        </header>
+        <div class="body">
+          <p>I analysed a linearised quadrotor model, designed a dead-beat observer for its state, and compared LQR with PID control.</p>
+          <p>The plot shows the trade-off in the LQR design. Making control effort 100 times cheaper reaches 90% of the step only 0.4&nbsp;s earlier, but the first pitch command becomes 4.6 times larger.</p>
+          <p>These are simulations, not flight tests.</p>
+          <figure>
+            <picture>
+              <source srcset="images/quadrotor-lqr-phone.png" media="(max-width: 640px)" width="755" height="1051">
+              <img src="images/quadrotor-lqr.png" width="1595" height="617" loading="lazy" alt="Position response and pitch command of the quadrotor for five control weights. Cheaper control effort speeds up the response only slightly but needs a much larger first pitch command.">
+            </picture>
+            <figcaption>LQR responses, plotted from the model in my report.</figcaption>
+          </figure>
+          <p><a href="documents/quadrotor-control-summary.pdf">Read the summary (PDF, 4 pages)</a></p>
         </div>
       </article>
 
@@ -268,44 +669,6 @@
               <img src="images/motor-identification.png" width="1594" height="617" loading="lazy" alt="Gain and phase of the motor from 0.1 to 10 Hz. The measured points follow the fitted first-order model.">
             </picture>
             <figcaption>Chirp test with 6&nbsp;V amplitude and 2&nbsp;V offset, and the fitted model.</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <article id="quadrotor">
-        <header>
-          <h3>Quadrotor state estimation and control</h3>
-          <p>University of Padova, 2026<br>Individual coursework<br>MATLAB</p>
-        </header>
-        <div class="body">
-          <p>I analysed a linearised quadrotor model, designed a dead-beat observer for its state, and compared LQR with PID control.</p>
-          <p>The plot shows the trade-off in the LQR design. Making control effort 100 times cheaper reaches 90% of the step only 0.4&nbsp;s earlier, but the first pitch command becomes 4.6 times larger.</p>
-          <p>These are simulations, not flight tests.</p>
-          <figure>
-            <picture>
-              <source srcset="images/quadrotor-lqr-phone.png" media="(max-width: 640px)" width="755" height="1051">
-              <img src="images/quadrotor-lqr.png" width="1595" height="617" loading="lazy" alt="Position response and pitch command of the quadrotor for five control weights. Cheaper control effort speeds up the response only slightly but needs a much larger first pitch command.">
-            </picture>
-            <figcaption>LQR responses, plotted from the model in my report.</figcaption>
-          </figure>
-          <p><a href="documents/quadrotor-control-summary.pdf">Read the summary (PDF, 4 pages)</a></p>
-        </div>
-      </article>
-
-      <article id="warehouse">
-        <header>
-          <h3>Warehouse simulation in C++</h3>
-          <p>University of Padova, January 2026<br>Individual assignment<br>C++ threads</p>
-        </header>
-        <div class="body">
-          <p>I wrote a multithreaded simulation of a warehouse that feeds one assembly station. Ten AGV threads take jobs from a shared queue, and mutexes and condition variables keep stock and deliveries consistent.</p>
-          <p>The program reports lead time, utilisation and on-time rate. In the sample run, the second order misses its 120-minute target by 9&nbsp;minutes because it waits 57&nbsp;minutes for the station.</p>
-          <figure>
-            <picture>
-              <source srcset="images/simulation-timeline-phone.png" media="(max-width: 640px)" width="750" height="530">
-              <img src="images/simulation-timeline.png" width="1593" height="419" loading="lazy" alt="Timeline of two orders. Order 1 takes 62 minutes. Order 2 waits 57 minutes for the station and takes 129 minutes.">
-            </picture>
-            <figcaption>The two orders of the sample run. Collecting the parts is estimated at 2&nbsp;minutes per part.</figcaption>
           </figure>
         </div>
       </article>

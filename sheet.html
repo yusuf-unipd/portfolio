@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Move a thin sheet | Youssef Mohamed</title>
+  <meta name="description" content="Live simulation of a fast axis that carries a thin steel sheet. Drag it, see the sheet swing, and switch on the input shaper that keeps it calm.">
+  <link rel="canonical" href="https://yusuf-unipd.github.io/portfolio/sheet.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="simulation.css">
+</head>
+<body>
+  <a class="skip" href="#simulation">Skip to the simulation</a>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Youssef Mohamed</a>
+      <nav aria-label="Page"><a href="index.html#sheet">Back to the projects</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap sim-page">
+    <h1>Move a thin sheet</h1>
+    <p class="role">A fast axis carries a steel sheet, seen from above. Click or drag in the picture: the axis goes there. Then watch the sheet.</p>
+
+    <section id="simulation" class="sim" aria-label="Live simulation">
+      <canvas id="cell" width="1080" height="540" tabindex="0" role="img" aria-label="Axis with a gripper and an upright steel sheet, seen from above. The left and right arrow keys move the axis."></canvas>
+      <p id="message" class="sim-message" role="status">Press “Go to B”, or click anywhere in the picture.</p>
+
+      <div class="sim-controls">
+        <fieldset>
+          <legend>Control</legend>
+          <label><input type="radio" name="mode" value="none" checked> Fast, without shaper</label>
+          <label><input type="radio" name="mode" value="slow"> Slow enough for a calm sheet</label>
+          <label><input type="radio" name="mode" value="shaper"> Fast, with input shaper</label>
+          <p class="buttons">
+            <button type="button" class="button" id="other">Go to B</button>
+            <button type="button" class="button plain" id="measure">Measure the sheet</button>
+          </p>
+        </fieldset>
+        <div class="sliders">
+          <label>Length of the sheet <output id="lengthOut">2 m</output><input id="length" type="range" min="1.5" max="2" step="0.5" value="2"></label>
+          <label>Thickness <output id="thicknessOut">1 mm</output><input id="thickness" type="range" min="1" max="2" step="0.5" value="1"></label>
+          <label>The real sheet swings <output id="realOut">as calculated</output><input id="real" type="range" min="-20" max="20" step="5" value="0"></label>
+        </div>
+      </div>
+
+      <dl class="sim-values">
+        <div><dt>Swing of the corner now</dt><dd id="valSwing">0 mm</dd></div>
+        <div><dt>Largest swing after the stop</dt><dd id="valAfter">–</dd></div>
+        <div><dt>Ready after</dt><dd id="valReady">–</dd></div>
+        <div><dt>The controller expects</dt><dd id="valFrequency">1.42 Hz</dd></div>
+      </dl>
+
+      <figure>
+        <canvas id="chart" width="1080" height="300" role="img" aria-label="Swing of the corner during the last ten seconds"></canvas>
+        <figcaption>Swing of the corner in the last ten seconds. The green band is ±5&nbsp;mm: here the next step can start.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Three things to try</h2>
+      <ol class="tries">
+        <li><strong>Go from A to B without the shaper.</strong> After the stop, the corner swings by about 70&nbsp;mm, and it takes a long time to calm down.</li>
+        <li><strong>Switch the shaper on and drag wildly.</strong> The axis goes everywhere you want, and the sheet is calm at the end. The move is only 0.7&nbsp;s longer.</li>
+        <li><strong>Make the real sheet 20% slower than calculated.</strong> Now the shaper leaves too much swing. Press &ldquo;Measure the sheet&rdquo;, then move again.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What is behind it</h2>
+      <p>The sheet hangs on ten suction cups, like in my <a href="index.html#robot-cell">robot cell</a>. It swings 1.4&nbsp;times per second. The input shaper splits every move into three parts. Each part follows half a swing later, so the swing of one part cancels the swing of the others.</p>
+      <p>The axis calculates a new move every time you click, also while it is moving. It never exceeds 2&nbsp;m/s, 5&nbsp;m/s² and 50&nbsp;m/s³. This page uses the same method as my C++ program, which needs about one microsecond for a new plan.</p>
+      <p>The sheet is a simulation with typical values. Limits of the axis, damping and suction cups are my assumptions.</p>
+      <p><a href="index.html#sheet">Read the case study</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap"><p>Youssef Mohamed, 2026</p></footer>
+  <script src="sheet-data.js"></script>
+  <script src="sheet-model.js"></script>
+  <script src="sheet-page.js"></script>
+</body>
+</html>

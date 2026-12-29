@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A PLC in your browser | Youssef Mohamed</title>
+  <meta name="description" content="A packing station with a PLC program in Structured Text that runs in the browser. Operate it, disturb it, change the program and run the acceptance tests.">
+  <link rel="canonical" href="https://yusuf-unipd.github.io/portfolio/plc.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="simulation.css">
+</head>
+<body>
+  <a class="skip" href="#simulation">Skip to the machine</a>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Youssef Mohamed</a>
+      <nav aria-label="Page"><a href="index.html#plc">Back to the projects</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap sim-page">
+    <h1>A PLC in your browser</h1>
+    <p class="role">This packing station is controlled by a real PLC program in Structured Text. Operate it, disturb it, or change the program.</p>
+
+    <section id="simulation" class="sim" aria-label="Packing station">
+      <canvas id="machine" width="1080" height="470" role="img" aria-label="Side view of the packing station: parts arrive on a belt, a gripper puts four parts into each box, full boxes leave on a second belt."></canvas>
+      <p id="message" class="sim-message" role="status"></p>
+      <ul class="states" id="states" aria-label="States of the machine"></ul>
+
+      <div class="sim-controls">
+        <fieldset>
+          <legend>Operate the machine</legend>
+          <div class="buttons">
+            <button type="button" class="button plain" id="reset">Reset</button>
+            <button type="button" class="button plain" id="start">Start</button>
+            <button type="button" class="button plain" id="stop">Stop</button>
+            <button type="button" class="button danger" id="emergency" aria-pressed="false">Emergency stop</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Disturb the machine</legend>
+          <div class="toggles">
+            <label><input type="checkbox" data-fault="doorOpen"> Open the door</label>
+            <label><input type="checkbox" data-fault="leak"> Vacuum leak</label>
+            <label><input type="checkbox" data-fault="noParts"> No parts</label>
+            <label><input type="checkbox" data-fault="noBoxes"> No empty boxes</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <dl class="sim-values">
+        <div><dt>State</dt><dd id="valState">–</dd></div>
+        <div><dt>Step of the gripper</dt><dd id="valStep">–</dd></div>
+        <div><dt>Parts packed</dt><dd id="valParts">0</dd></div>
+        <div><dt>Full boxes</dt><dd id="valBoxes">0</dd></div>
+      </dl>
+      <ul class="signals" id="signals" aria-label="Inputs and outputs of the PLC"></ul>
+    </section>
+
+    <section class="sim">
+      <h2>The program</h2>
+      <p>This text is the program that runs above. Change it and load it. The tests check it in one second, with faults and buttons that would take 30&nbsp;minutes on a real machine.</p>
+      <label class="code-label" for="code">Structured Text, IEC&nbsp;61131-3</label>
+      <textarea id="code" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" rows="26"></textarea>
+      <div class="buttons">
+        <button type="button" class="button" id="load">Load into the PLC</button>
+        <button type="button" class="button plain" id="tests">Run the 12 tests</button>
+        <button type="button" class="button plain" id="original">Original program</button>
+      </div>
+      <p id="codeMessage" class="sim-message" role="status"></p>
+      <ol id="testList" class="tests"></ol>
+    </section>
+
+    <section>
+      <h2>Three things to try</h2>
+      <ol class="tries">
+        <li><strong>Emergency stop.</strong> Press it, release it, and bring the machine back: Reset, Reset again, then Start. A machine must never start alone.</li>
+        <li><strong>Vacuum leak.</strong> The gripper cannot hold the part. The machine stops with an alarm and waits for you. Repair the leak and press Reset.</li>
+        <li><strong>Make a mistake.</strong> In step&nbsp;40, replace <code>IF GripperUp THEN Step := 50; END_IF;</code> with <code>Step := 50;</code> and run the tests. Now the gripper moves sideways while it is still down. <button type="button" class="link" id="mistake">Do it for me</button></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What is behind it</h2>
+      <p>I wrote a small interpreter that reads the Structured Text, checks it and runs it every 10&nbsp;ms, like a PLC. The machine is a separate model. It only sees the outputs of the program and gives back its sensors.</p>
+      <p>The states follow PackML, a standard for packaging machines. It gives every machine the same states, so that operators and other machines understand it.</p>
+      <p>Testing a program on a model before the machine exists is called virtual commissioning. Companies do it with tools such as Siemens PLCSIM Advanced. This page is a small version of the idea. The program has not run on a real PLC yet.</p>
+      <p><a href="index.html#plc">Read the case study</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap"><p>Youssef Mohamed, 2026</p></footer>
+  <script src="plc-program.js"></script>
+  <script src="plc-runtime.js"></script>
+  <script src="plc-machine.js"></script>
+  <script src="plc-page.js"></script>
+</body>
+</html>

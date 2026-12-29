@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper rewinder, live simulation | Youssef Mohamed</title>
+  <meta name="description" content="Live simulation of the paper tension in a slitter-rewinder. Change the control and see when the paper goes slack or breaks.">
+  <link rel="canonical" href="https://yusuf-unipd.github.io/portfolio/rewinder.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="simulation.css">
+</head>
+<body>
+  <a class="skip" href="#simulation">Skip to the simulation</a>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Youssef Mohamed</a>
+      <nav aria-label="Page"><a href="index.html#rewinder">Back to the projects</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap sim-page">
+    <h1>Paper rewinder</h1>
+    <p class="role">A full reel holds 3.4&nbsp;t of paper. The motor has to hold it back with just the right force.</p>
+
+    <section id="simulation" class="sim" aria-label="Live simulation">
+      <canvas id="machine" width="1080" height="380" role="img" aria-label="Side view of the machine: the reel unwinds, the paper runs over a load cell and is wound into new rolls."></canvas>
+      <p id="message" class="sim-message" role="status">Press Start.</p>
+
+      <div class="sim-controls">
+        <fieldset>
+          <legend>Control of the brake</legend>
+          <label><input type="radio" name="mode" value="1"> Constant torque</label>
+          <label><input type="radio" name="mode" value="2" checked> Torque follows the diameter</label>
+          <label><input type="radio" name="mode" value="3"> + inertia compensation</label>
+          <label><input type="radio" name="mode" value="4"> + tension controller</label>
+        </fieldset>
+        <div class="sliders">
+          <label>Line speed <output id="speedOut">600 m/min</output><input id="speed" type="range" min="100" max="800" step="10" value="600"></label>
+          <label>Reel out of round <output id="roundOut">0 mm</output><input id="round" type="range" min="0" max="1" step="0.1" value="0"></label>
+          <label>Time <output id="fastOut">5 times faster</output><input id="fast" type="range" min="0" max="3" step="1" value="1"></label>
+        </div>
+        <div class="buttons">
+          <button type="button" class="button" id="start">Start</button>
+          <button type="button" class="button plain" id="stop">Stop</button>
+          <button type="button" class="button plain" id="emergency">Fast stop</button>
+          <button type="button" class="button plain" id="newReel">New reel</button>
+        </div>
+      </div>
+
+      <dl class="sim-values">
+        <div><dt>Paper tension</dt><dd id="valT">300 N/m</dd></div>
+        <div><dt>Reel diameter</dt><dd id="valD">1.50 m</dd></div>
+        <div><dt>Motor torque</dt><dd id="valM">0 N m</dd></div>
+        <div><dt>Motor power</dt><dd id="valP">0 kW</dd></div>
+      </dl>
+      <figure>
+        <canvas id="chart" width="1080" height="300" role="img" aria-label="Paper tension and line speed over the last 90 seconds"></canvas>
+        <figcaption>Last 90 seconds of machine time. The target is 300&nbsp;N/m. The paper breaks at 4800&nbsp;N/m.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Three things to try</h2>
+      <ol class="tries">
+        <li><strong>Break the paper.</strong> Keep “Torque follows the diameter”, press Start, wait for full speed and press Stop. The heavy reel keeps turning, the paper hangs loose, and it breaks when the motor pulls it tight again. <button type="button" class="link" data-try="1">Do it for me</button></li>
+        <li><strong>Save the paper.</strong> Do the same with the tension controller. The motor now helps to turn the reel and to stop it. <button type="button" class="link" data-try="2">Do it for me</button></li>
+        <li><strong>Find the critical speed.</strong> Use a reel that is 0.5&nbsp;mm out of round and run at 500&nbsp;m/min without the tension controller. Reel and paper swing like a weight on a spring. At 700&nbsp;m/min it is calmer. <button type="button" class="link" data-try="3">Do it for me</button></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What is behind it</h2>
+      <p>The page solves the same equations as my MATLAB model, 500 times per second of machine time. Both give the same results. The data are typical values for 80&nbsp;g/m² paper and a 2.5&nbsp;m wide machine. Some values, for example friction and the length of the paper path, are my assumptions. The model has not been compared with a real machine yet.</p>
+      <p><a href="index.html#rewinder">Read the case study</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap"><p>Youssef Mohamed, 2026</p></footer>
+  <script src="rewinder-model.js"></script>
+  <script src="rewinder-page.js"></script>
+</body>
+</html>

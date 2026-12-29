@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up the workplace | Youssef Mohamed</title>
+  <meta name="description" content="Live ergonomics: place the part on a workbench and see how a person bends, with the RULA score. Or let the AI check your own posture with the camera.">
+  <link rel="canonical" href="https://yusuf-unipd.github.io/portfolio/workplace.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="simulation.css">
+</head>
+<body>
+  <a class="skip" href="#simulation">Skip to the simulation</a>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Youssef Mohamed</a>
+      <nav aria-label="Page"><a href="index.html#ergonomics">Back to the projects</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap sim-page">
+    <h1>Set up the workplace</h1>
+    <p class="role">Drag the part to another place and see how the person has to bend. A good workplace gets the score 3, a bad one 7.</p>
+
+    <section id="simulation" class="sim" aria-label="Workplace simulator">
+      <div class="workplace-view">
+        <div class="person">
+          <canvas id="figure" width="600" height="600" tabindex="0" role="img" aria-label="Person at a workbench, seen from the side. The arrow keys move the part."></canvas>
+          <span id="handle" aria-hidden="true"></span>
+        </div>
+        <figure>
+          <canvas id="map" width="480" height="420" role="img" aria-label="Score for every body height and every height of the hands"></canvas>
+          <figcaption>The same work for people from 150 to 200&nbsp;cm. Green is good, red is bad. The ring is your setting.</figcaption>
+        </figure>
+      </div>
+      <p id="message" class="sim-message" role="status"></p>
+
+      <div class="sim-controls">
+        <div class="sliders">
+          <label>Height of the person <output id="personOut"></output><input id="person" type="range" min="150" max="200" step="1" value="175"></label>
+          <label>Height of the hands <output id="handsOut"></output><input id="hands" type="range" min="40" max="190" step="1" value="85"></label>
+          <label>Distance from the edge of the table <output id="reachOut"></output><input id="reach" type="range" min="5" max="60" step="1" value="40"></label>
+        </div>
+        <div class="sliders">
+          <label>Weight of the part <output id="weightOut"></output><input id="weight" type="range" min="0" max="15" step="0.5" value="1"></label>
+          <label class="check"><input id="repeated" type="checkbox" checked> More than 4 times per minute</label>
+          <p class="buttons"><button type="button" class="button" id="improve">Improve this workplace</button></p>
+        </div>
+      </div>
+
+      <dl class="sim-values">
+        <div><dt>RULA score, from 1 to 7</dt><dd id="valScore">–</dd></div>
+        <div><dt>The trunk bends by</dt><dd id="valTrunk">–</dd></div>
+        <div><dt>Force on the lower back</dt><dd id="valBack">–</dd></div>
+        <div><dt>Workers with the best score</dt><dd id="valCrowd">–</dd></div>
+      </dl>
+    </section>
+
+    <section id="camera" class="sim" aria-label="Camera check">
+      <h2>Check your own posture</h2>
+      <p>The AI finds your joints in the camera picture and calculates the score. Stand so that the camera sees you from the side or at an angle, at least from the head to the hips. The picture never leaves your computer.</p>
+      <canvas id="shot" width="960" height="540" role="img" aria-label="Camera picture with the joints that the AI has found"></canvas>
+      <p id="cameraMessage" class="sim-message" role="status">The AI needs about 20&nbsp;MB. It is loaded when you start the camera or choose a photo.</p>
+      <p class="buttons">
+        <button type="button" class="button" id="cameraStart">Start the camera</button>
+        <label class="button plain file">Use a photo<input id="photo" type="file" accept="image/*"></label>
+      </p>
+      <dl class="sim-values">
+        <div><dt>RULA score of the posture</dt><dd id="camScore">–</dd></div>
+        <div><dt>Trunk</dt><dd id="camTrunk">–</dd></div>
+        <div><dt>Upper arm</dt><dd id="camArm">–</dd></div>
+        <div><dt>Neck</dt><dd id="camNeck">–</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Three things to try</h2>
+      <ol class="tries">
+        <li><strong>Pull the part closer, from 40 to 20&nbsp;cm.</strong> The trunk comes up, but on a normal workbench this is not enough.</li>
+        <li><strong>Now raise the hands from 85 to 105&nbsp;cm.</strong> Everybody gets the best score, small and tall people.</li>
+        <li><strong>Move your own desk into the camera.</strong> Sit or stand as usual, then correct your posture and watch the score.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What is behind it</h2>
+      <p>RULA is a common method to judge working postures. It gives points for each part of the body and adds them with three tables. Repeated work costs one point more, so 3 is the best score here.</p>
+      <p>The person in the simulator is not just drawn. I looked at the measured motion of 12&nbsp;people who were screwing, polishing, welding and hammering. They choose the posture with the least effort for trunk and arms. With this rule the simulator predicts the trunk angle of people it has never seen with an average error of 5&nbsp;degrees.</p>
+      <p>The score does not replace a risk assessment. In a company, a camera like this needs an agreement with the workers and a data protection check first.</p>
+      <p><a href="index.html#ergonomics">Read the case study</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap"><p>Youssef Mohamed, 2026. Pose detection: <a href="pose/NOTICE">MediaPipe</a> by Google, <a href="pose/LICENSE">Apache 2.0</a>.</p></footer>
+  <script src="posture-model.js"></script>
+  <script src="workplace-model.js"></script>
+  <script src="workplace-page.js"></script>
+  <script src="posture-camera.js" type="module"></script>
+</body>
+</html>

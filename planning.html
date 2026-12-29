@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan the shift | Youssef Mohamed</title>
+  <meta name="description" content="Ten orders, one filling line, eight hours. Put the orders in a good sequence, then compare your plan with the best of all 3.6 million sequences.">
+  <link rel="canonical" href="https://yusuf-unipd.github.io/portfolio/planning.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="simulation.css">
+</head>
+<body>
+  <a class="skip" href="#simulation">Skip to the plan</a>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Youssef Mohamed</a>
+      <nav aria-label="Page"><a href="index.html#planning">Back to the projects</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap sim-page">
+    <h1>Plan the shift</h1>
+    <p class="role">Ten orders, one filling line, eight hours. Every change of colour or bottle costs time. Drag the orders into a better sequence and finish before 14:00.</p>
+
+    <section id="simulation" class="sim" aria-label="Production plan">
+      <canvas id="plan" width="1080" height="190" role="img" aria-label="Timeline of the shift with all orders and the changeovers between them"></canvas>
+      <p id="message" class="sim-message" role="status"></p>
+
+      <ol id="orders" class="orders" aria-label="Orders in the sequence of production"></ol>
+
+      <div class="buttons">
+        <button type="button" class="button" id="best">Show the best plan</button>
+        <button type="button" class="button plain" id="rule">Use the simple rule</button>
+        <button type="button" class="button plain" id="first">Back to the first sequence</button>
+        <button type="button" class="button plain" id="newDay">New day</button>
+      </div>
+
+      <div class="sim-controls planning-controls">
+        <div class="sliders">
+          <label>Length of all changeovers <output id="shareOut">100%, as today</output><input id="share" type="range" min="20" max="100" step="4" value="100"></label>
+        </div>
+      </div>
+
+      <dl class="sim-values">
+        <div><dt>Lost in changeovers</dt><dd id="valLost">–</dd></div>
+        <div><dt>Last order finished</dt><dd id="valEnd">–</dd></div>
+        <div><dt>Orders that miss their truck</dt><dd id="valLate">–</dd></div>
+        <div><dt>Best possible plan</dt><dd id="valBest">?</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>The rules</h2>
+      <ul class="tries">
+        <li>A different bottle takes 18&nbsp;minutes to change.</li>
+        <li>From a light to a darker colour takes 6&nbsp;minutes. From dark to light takes 22, because the line must be cleaned.</li>
+        <li>Every change needs 4&nbsp;minutes for papers and labels. The same colour in the same bottle needs only&nbsp;2.</li>
+        <li>Two orders must catch a truck. They have a time in red or green.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Planning or shorter changeovers?</h2>
+      <p>I planned 200&nbsp;random days in three ways. In the sequence in which the orders came in, 241&nbsp;minutes per shift are lost in changeovers. A simple rule, urgent orders first, then by bottle and from light to dark, loses 167. The best plan loses 116.</p>
+      <p>In my BSc project, our team cut a changeover in a steel plant by about 72% with SMED. Move the slider to 28% to see what that means here: even without any planning, only 68&nbsp;minutes are lost. Both together: 32&nbsp;minutes. So I would first shorten the changeovers, then plan.</p>
+      <p>The computer finds the best plan with dynamic programming. It does not test all 3.6&nbsp;million sequences one by one. I checked it with shorter lists of seven orders, where all 5,040&nbsp;sequences can be tested.</p>
+      <p>The line, the orders and all times are my own example.</p>
+      <p><a href="index.html#planning">Read the case study</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap"><p>Youssef Mohamed, 2026</p></footer>
+  <script src="planning-model.js"></script>
+  <script src="planning-page.js"></script>
+</body>
+</html>

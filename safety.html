@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walk into the robot cell | Youssef Mohamed</title>
+  <meta name="description" content="Live simulation of a robot that shares its space with people. Move the person and see when the robot slows down or stops, with the safety distance of ISO/TS 15066.">
+  <link rel="canonical" href="https://yusuf-unipd.github.io/portfolio/safety.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="simulation.css">
+</head>
+<body>
+  <a class="skip" href="#simulation">Skip to the simulation</a>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Youssef Mohamed</a>
+      <nav aria-label="Page"><a href="index.html#safety">Back to the projects</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap sim-page">
+    <h1>Walk into the robot cell</h1>
+    <p class="role">A robot puts boxes on a pallet. You are the person: move the mouse or your finger over the picture and see how the robot reacts.</p>
+
+    <section id="simulation" class="sim" aria-label="Live simulation">
+      <canvas id="cell" width="1080" height="700" tabindex="0" role="img" aria-label="Robot cell seen from above, with a conveyor on the left, a pallet on the right and an aisle for people at the bottom. The arrow keys move the person."></canvas>
+      <p id="message" class="sim-message" role="status">The robot runs at full speed.</p>
+
+      <div class="sim-controls">
+        <fieldset>
+          <legend>Protection</legend>
+          <label><input type="radio" name="mode" value="fence"> Fence with a door</label>
+          <label><input type="radio" name="mode" value="stop"> Laser scanner, one field: stop</label>
+          <label><input type="radio" name="mode" value="zones"> Laser scanner, two fields: slow, then stop</label>
+          <label><input type="radio" name="mode" value="distance" checked> Speed follows the distance</label>
+        </fieldset>
+        <div class="sliders">
+          <label>Visits to the pallet per hour <output id="visitsOut">10</output><input id="visits" type="range" min="0" max="40" step="5" value="10"></label>
+          <label>People who walk past per hour <output id="passingOut">60</output><input id="passing" type="range" min="0" max="120" step="10" value="60"></label>
+          <label>Time <output id="fastOut">real time</output><input id="fast" type="range" min="0" max="2" step="1" value="0"></label>
+        </div>
+      </div>
+
+      <dl class="sim-values">
+        <div><dt>Speed of the robot</dt><dd id="valSpeed">2.0 m/s</dd></div>
+        <div><dt>Distance to the person</dt><dd id="valDistance">–</dd></div>
+        <div><dt>Distance needed at this speed</dt><dd id="valNeeded">3.2 m</dd></div>
+        <div><dt>Boxes on the pallet</dt><dd id="valBoxes">0</dd></div>
+      </dl>
+
+      <figure>
+        <canvas id="chart" width="1080" height="260" role="img" aria-label="Boxes per hour for the four kinds of protection"></canvas>
+        <figcaption id="chartText"></figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Three things to try</h2>
+      <ol class="tries">
+        <li><strong>Walk along the aisle.</strong> With one scanner field, the robot stops for everybody who walks past. When its speed follows the distance, it just goes on.</li>
+        <li><strong>Walk towards the robot.</strong> The coloured area is the distance that it needs to stop in time. It shrinks as the robot slows down.</li>
+        <li><strong>Set the visits to 0.</strong> Then the simple fence is the best solution. Clever protection only pays off when people come often.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What is behind it</h2>
+      <p>The safety distance follows ISO/TS&nbsp;15066: the way of the person until the robot stands still, plus the way of the robot in this time, plus margins. The person walks at 1.6&nbsp;m/s, the value from ISO&nbsp;13855. A robot at 2&nbsp;m/s needs 3.2&nbsp;m, at 0.5&nbsp;m/s only 1.9&nbsp;m.</p>
+      <p>I tested the worst case 1,200&nbsp;times: a person walks straight to the robot, from every side and at any moment. The robot always stood still with more than 1.1&nbsp;m left, the margin for a stretched arm.</p>
+      <p>The robot, its braking and all times are typical values that I chose. This page explains an idea. It does not replace a risk assessment.</p>
+      <p><a href="index.html#safety">Read the case study</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap"><p>Youssef Mohamed, 2026</p></footer>
+  <script src="safety-model.js"></script>
+  <script src="safety-page.js"></script>
+</body>
+</html>

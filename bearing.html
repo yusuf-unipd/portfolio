@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find the damaged bearing | Youssef Mohamed</title>
+  <meta name="description" content="Eight real vibration recordings of a motor. Listen to them, look at the rhythm of the shocks and find the damaged part of the bearing.">
+  <link rel="canonical" href="https://yusuf-unipd.github.io/portfolio/bearing.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="simulation.css">
+</head>
+<body>
+  <a class="skip" href="#simulation">Skip to the recordings</a>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Youssef Mohamed</a>
+      <nav aria-label="Page"><a href="index.html#bearing">Back to the projects</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap sim-page">
+    <h1>Find the damaged bearing</h1>
+    <p class="role">Eight real vibration recordings of an electric motor. Some bearings are healthy, some are damaged. Can you find the damaged part?</p>
+
+    <section id="simulation" class="sim" aria-label="Vibration recordings">
+      <fieldset class="chips" id="motors">
+        <legend>Choose a motor</legend>
+      </fieldset>
+
+      <div class="bearing-view">
+        <figure>
+          <canvas id="bearing" width="340" height="340" role="img" aria-label="Drawing of a ball bearing that turns in slow motion"></canvas>
+          <figcaption id="bearingText">The bearing, 60 times slower than in the motor.</figcaption>
+        </figure>
+        <figure>
+          <canvas id="spectrum" width="740" height="340" role="img" aria-label="Rhythm of the shocks in the vibration signal"></canvas>
+          <figcaption>How often per second do shocks come? A high peak means: shocks come again and again in this rhythm.</figcaption>
+        </figure>
+      </div>
+
+      <p id="message" class="sim-message" role="status"></p>
+
+      <div class="sim-controls">
+        <fieldset>
+          <legend>What is damaged?</legend>
+          <div class="buttons answers">
+            <button type="button" class="button plain" data-answer="Inner race">Inner race</button>
+            <button type="button" class="button plain" data-answer="Outer race">Outer race</button>
+            <button type="button" class="button plain" data-answer="Ball">Ball</button>
+            <button type="button" class="button plain" data-answer="none">No clear sign</button>
+          </div>
+        </fieldset>
+        <div class="sliders">
+          <label>Speed of the sound <output id="slowOut">normal</output><input id="slow" type="range" min="0" max="3" step="1" value="0"></label>
+          <div class="buttons"><button type="button" class="button" id="listen">Listen</button></div>
+        </div>
+      </div>
+
+      <dl class="sim-values">
+        <div><dt>Score, inner race</dt><dd id="scoreInner">–</dd></div>
+        <div><dt>Score, outer race</dt><dd id="scoreOuter">–</dd></div>
+        <div><dt>Score, ball</dt><dd id="scoreBall">–</dd></div>
+        <div><dt>You have solved</dt><dd id="solved">0 of 8</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <p>When a ball rolls over a small damage, there is a short shock. At a known speed, each part has its own rhythm. At 1797&nbsp;turns per minute, a damage on the outer race gives 107&nbsp;shocks per second, on the inner race 162, and on a ball 141.</p>
+      <p>Choose a part, and the page draws dotted lines at its rhythm. If the high peaks sit on the lines, this is the damaged part. The score says how far the peaks stand out from the background. Above 4.9, I call it a clear sign.</p>
+      <p>Not every damage gives a clear rhythm. For these cases, my project adds a machine learning model.</p>
+    </section>
+
+    <section>
+      <h2>What is behind it</h2>
+      <p>The recordings come from the <a href="https://engineering.case.edu/bearingdatacenter">Bearing Data Center of Case Western Reserve University</a>. The damage was made on purpose, 0.18 to 0.71&nbsp;mm wide. Each recording here is 1.4&nbsp;seconds long. The page calculates the scores in your browser, with the same steps as my MATLAB program and the same results.</p>
+      <p><a href="index.html#bearing">Read the case study</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap"><p>Youssef Mohamed, 2026. Recordings: Case Western Reserve University.</p></footer>
+  <script src="bearing-data.js"></script>
+  <script src="bearing-model.js"></script>
+  <script src="bearing-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Driverless vehicle fleet, live simulation | Youssef Mohamed</title>
+  <meta name="description" content="Live simulation of driverless vehicles between production lines and warehouse docks. Find out how many vehicles are really needed.">
+  <link rel="canonical" href="https://yusuf-unipd.github.io/portfolio/fleet.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="simulation.css">
+</head>
+<body>
+  <a class="skip" href="#simulation">Skip to the simulation</a>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Youssef Mohamed</a>
+      <nav aria-label="Page"><a href="index.html#fleet">Back to the projects</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap sim-page">
+    <h1>Driverless vehicle fleet</h1>
+    <p class="role">Four production lines, four warehouse docks. How many vehicles does it take so that no line has to stop?</p>
+
+    <section id="simulation" class="sim" aria-label="Live simulation">
+      <canvas id="plan" width="1080" height="580" role="img" aria-label="Floor plan seen from above. Vehicles carry pallets from four production lines on the left to four docks on the right. Parking and charging is at the bottom."></canvas>
+      <ul class="sim-key">
+        <li><span class="key loaded"></span> with a pallet</li>
+        <li><span class="key empty"></span> empty</li>
+        <li><span class="key resting"></span> parked or charging</li>
+        <li><span class="key pallet"></span> waiting pallet</li>
+      </ul>
+      <p id="message" class="sim-message" role="status">The shift starts.</p>
+
+      <div class="sim-controls">
+        <div class="sliders">
+          <label>Vehicles <output id="vehiclesOut">7</output><input id="vehicles" type="range" min="1" max="14" step="1" value="7"></label>
+          <label>Pallets per hour <output id="palletsOut">90</output><input id="pallets" type="range" min="30" max="140" step="10" value="90"></label>
+          <label>Busy quarter of an hour <output id="peakOut">50% more pallets</output><input id="peak" type="range" min="0" max="100" step="10" value="50"></label>
+        </div>
+        <div class="sliders">
+          <label>Speed of the vehicles <output id="speedOut">1.5 m/s</output><input id="speed" type="range" min="0.8" max="2.5" step="0.1" value="1.5"></label>
+          <label>Time <output id="fastOut">10 times faster</output><input id="fast" type="range" min="0" max="3" step="1" value="1"></label>
+        </div>
+        <div class="buttons">
+          <button type="button" class="button" id="find">Find the right fleet size</button>
+          <button type="button" class="button plain" id="again">New shift</button>
+          <button type="button" class="button plain" id="pause">Pause</button>
+        </div>
+      </div>
+
+      <dl class="sim-values">
+        <div><dt>Shift time</dt><dd id="valTime">0:18 h</dd></div>
+        <div><dt>Pallets delivered</dt><dd id="valDone">0</dd></div>
+        <div><dt>19 of 20 pallets picked up within</dt><dd id="valWait">–</dd></div>
+        <div><dt>Lines stopped</dt><dd id="valStop">0% of the time</dd></div>
+      </dl>
+
+      <figure>
+        <canvas id="chart" width="1080" height="320" role="img" aria-label="Waiting time for each fleet size"></canvas>
+        <figcaption id="chartText"></figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Three things to try</h2>
+      <ol class="tries">
+        <li><strong>Trust the formula.</strong> For 90&nbsp;pallets per hour it gives 7&nbsp;vehicles. In the busy quarter the pallets pile up, and now and then a line has to stop. <button type="button" class="link" data-try="formula">Do it for me</button></li>
+        <li><strong>Buy two more vehicles.</strong> With 9&nbsp;vehicles, 19 of 20 pallets are picked up within 3&nbsp;minutes instead of 6. <button type="button" class="link" data-try="more">Do it for me</button></li>
+        <li><strong>Level the flow instead.</strong> Keep 7&nbsp;vehicles, but spread the pallets evenly over the hour. The waiting time falls to a little over 3&nbsp;minutes, without buying anything. <button type="button" class="link" data-try="level">Do it for me</button></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What is behind it</h2>
+      <p>The formula divides the work of one hour by the work that one vehicle can do in an hour. It uses average values. The simulation also has pallets that come at irregular times, a busy quarter in every hour, vehicles that give way to each other, and batteries that need charging.</p>
+      <p>Acceleration, battery time and charging time come from the data sheet of the MiR1350, a mobile robot for pallets. The floor plan, 30&nbsp;seconds to load or unload and four places for waiting pallets at each line are my assumptions.</p>
+      <p>I checked the model with a single vehicle that always has work. Its average trip takes 241.9&nbsp;s, and the formula gives 242.2&nbsp;s.</p>
+      <p><a href="index.html#fleet">Read the case study</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap"><p>Youssef Mohamed, 2026</p></footer>
+  <script src="fleet-model.js"></script>
+  <script src="fleet-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can you beat the AI? | Youssef Mohamed</title>
+  <meta name="description" content="Twelve photos of circuit boards, five seconds for each. Find the defective ones and compare your result with an AI that has only seen good boards.">
+  <link rel="canonical" href="https://yusuf-unipd.github.io/portfolio/inspection.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="simulation.css">
+</head>
+<body>
+  <a class="skip" href="#simulation">Skip to the test</a>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Youssef Mohamed</a>
+      <nav aria-label="Page"><a href="index.html#inspection">Back to the projects</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap sim-page">
+    <h1>Can you beat the AI?</h1>
+    <p class="role">Twelve circuit boards, five seconds for each. Some have bent pins, scratches, melted plastic or missing parts. Good or defective?</p>
+
+    <section id="simulation" class="sim" aria-label="Inspection test">
+      <div class="stage">
+        <img id="photo" src="images/inspection/start.jpg" width="896" height="576" alt="Four different circuit boards">
+        <div id="clock" class="clock"><span></span></div>
+      </div>
+      <p id="message" class="sim-message" role="status">Press Start when you are ready.</p>
+      <div class="buttons">
+        <button type="button" class="button" id="begin">Start</button>
+        <button type="button" class="button plain" id="good" hidden>Good (G)</button>
+        <button type="button" class="button plain" id="bad" hidden>Defective (D)</button>
+      </div>
+
+      <div id="summary" hidden>
+        <dl class="sim-values three">
+          <div><dt>You</dt><dd id="valYou">–</dd></div>
+          <div><dt>The AI</dt><dd id="valAi">–</dd></div>
+          <div><dt>Time per board</dt><dd id="valTime">–</dd></div>
+        </dl>
+        <fieldset class="view">
+          <legend>Show on the photos</legend>
+          <label><input type="radio" name="view" value="heat" checked> what the AI finds unusual</label>
+          <label><input type="radio" name="view" value="defect"> the real defect</label>
+          <label><input type="radio" name="view" value="none"> only the photo</label>
+        </fieldset>
+        <ul id="gallery" class="gallery"></ul>
+      </div>
+    </section>
+
+    <section class="sim">
+      <h2>Where would you set the limit?</h2>
+      <p>The AI gives every board a number that says how unusual it is. Somebody has to decide the limit. Too low, and good boards are thrown away. Too high, and defects get through. These are all <span id="total">802</span>&nbsp;boards of my test.</p>
+      <canvas id="histogram" width="1080" height="330" role="img" aria-label="Distribution of the score for good and defective boards, with the limit"></canvas>
+      <div class="sim-controls">
+        <div class="sliders">
+          <label>Limit <output id="limitOut">1.00</output><input id="limit" type="range" min="0.6" max="1.6" step="0.01" value="1"></label>
+        </div>
+        <div class="sliders">
+          <label>A missed defect costs <output id="costOut">100&nbsp;€</output><input id="cost" type="range" min="10" max="500" step="10" value="100"></label>
+        </div>
+      </div>
+      <dl class="sim-values">
+        <div><dt>Defects found</dt><dd id="valFound">–</dd></div>
+        <div><dt>Good boards rejected</dt><dd id="valFalse">–</dd></div>
+        <div><dt>Cost per 1,000 boards</dt><dd id="valCost">–</dd></div>
+        <div><dt>Best limit for this cost</dt><dd id="valBest">–</dd></div>
+      </dl>
+      <p class="small">For the cost I assume that 1% of the boards are defective and that a rejected good board costs 2&nbsp;€, because a person checks it again.</p>
+    </section>
+
+    <section>
+      <h2>What is behind it</h2>
+      <p>The AI has never seen a defect. It learned from 400&nbsp;good boards of each type and remembers what small pieces of a good board look like. A new board is unusual where a piece does not look like anything it remembers. This is how it works in a factory too, because good parts are easy to collect and defects are rare and always different.</p>
+      <p>I drew the twelve boards by chance, before I looked at the results of the AI. So it can be wrong here too.</p>
+      <p>Photos: <a href="https://github.com/amazon-science/spot-diff">VisA data set</a>, Zou et&nbsp;al., 2022, licence <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>. I turned the photos straight and cut out the boards.</p>
+      <p><a href="index.html#inspection">Read the case study</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap"><p>Youssef Mohamed, 2026. Photos: VisA data set, CC&nbsp;BY&nbsp;4.0.</p></footer>
+  <script src="inspection-data.js"></script>
+  <script src="inspection-page.js"></script>
+</body>
+</html>
