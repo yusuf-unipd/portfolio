@@ -68,6 +68,13 @@
           <span>Drag it fast, and stop it without shaking.</span>
         </li>
         <li>
+          <a href="line.html">
+            <img src="images/live-line.png" width="960" height="480" loading="lazy" alt="">
+            <strong>Draw a track for a robot</strong>
+          </a>
+          <span>My programs from 2024 against a new one.</span>
+        </li>
+        <li>
           <a href="workplace.html">
             <img src="images/live-workplace.png" width="960" height="480" loading="lazy" alt="">
             <strong>Set up the workplace</strong>
@@ -121,7 +128,7 @@
 
     <section id="projects" class="wrap">
       <h2>All projects</h2>
-      <p class="note">Projects marked BSc or MSc come from my two degrees. The others are my own projects from 2026, and each one names the courses it is related to. In team projects, the results belong to the whole team.</p>
+      <p class="note">Projects marked BSc or MSc come from my two degrees, and the rovers from a student team. The others are my own projects from 2026, and each one names the courses it is related to. Two of them go back to my work from 2024: the line follower and the knife. In team projects, the results belong to the whole team.</p>
 
       <div class="groups">
         <h3>Machine design</h3>
@@ -130,7 +137,13 @@
           <li><a href="#light-adapter">Light gripper adapter</a> <span>38% lighter, with a check of strength and fatigue</span></li>
           <li><a href="#drawing-check">Drawing checker</a> <span>compares a drawing with its 3D model in seconds</span></li>
           <li><a href="#control-box">Sheet-metal control box</a> <span>96 components, with flat patterns and drawings</span></li>
+          <li><a href="#knife">Chef's knife</a> <span>171&nbsp;g, balanced where the fingers are, with a simulated bending test</span></li>
           <li><a href="#delta-robot">Delta robot in SOLIDWORKS</a> <span>120 components, checked for collisions at 20&nbsp;positions</span></li>
+        </ul>
+        <h3>Mobile robots</h3>
+        <ul class="index">
+          <li><a href="#rover">Rovers with a student team</a> <span>one year as a technical team mentor, 2022 to 2023</span></li>
+          <li><a href="#line-follower">Line follower robot</a> <span>three programs from 2024 drive again, against a new one</span></li>
         </ul>
         <h3>Automation and simulation</h3>
         <ul class="index">
@@ -300,6 +313,45 @@
         </div>
       </article>
 
+      <article id="knife">
+        <header>
+          <h3>Chef's knife</h3>
+          <p>Personal project, 2026<br>Follows a BSc team project of May 2024<br>SOLIDWORKS, Simulation</p>
+          <p>Related courses: Project Planning and Management, Materials Technology, Metal Forming Technology (BSc)</p>
+        </header>
+        <div class="body">
+          <p>In May 2024, eight of us wrote the project plan for a kitchen knife, with tasks, costs, a network plan and risks. The knife itself was never designed. So I designed it now.</p>
+          <figure>
+            <img src="images/knife-exploded.jpg" width="1700" height="726" loading="lazy" alt="Exploded 3D model of the knife: a steel blade with a long tang and two windows in it, two black handle plates and three rivets">
+            <figcaption>One steel blade, two handle plates and three rivets.</figcaption>
+          </figure>
+          <p>Many cooks hold a knife at the front end of the handle, so I wanted the balance point there. Two windows in the tang, hidden under the handle plates, save 17&nbsp;g. They move the balance point from 4&nbsp;mm behind the front end to 1.6&nbsp;mm in front of it.</p>
+          <figure>
+            <picture>
+              <source srcset="images/knife-bending-phone.jpg" media="(max-width: 640px)" width="900" height="585">
+              <img src="images/knife-bending.jpg" width="1700" height="597" loading="lazy" alt="Stress in the bent blade with 30 newtons at the tip. The colours show about 320 megapascal along the back of the blade, falling to zero at the cutting edge and in the handle.">
+            </picture>
+            <figcaption>The bending test of ISO&nbsp;8442-1 for kitchen knives, in the simulation. The bending is drawn in real size.</figcaption>
+          </figure>
+          <p>The back of the blade gets thinner from 3.0 to 1.4&nbsp;mm. This way, the stress in the bending test is almost the same along the whole blade, between 280 and 330&nbsp;MPa. My own formula gives nearly the same values as the simulation. There is one peak, exactly where the grinding starts, so the drawing now asks for a radius there.</p>
+          <div class="pair">
+            <figure>
+              <img src="images/knife.jpg" width="900" height="399" loading="lazy" alt="3D model of the finished knife with a black handle">
+            </figure>
+            <div>
+              <dl>
+                <div><dt>Size</dt><dd>312 × 46 × 18&nbsp;mm, 171&nbsp;g</dd></div>
+                <div><dt>Blade</dt><dd>steel 1.4116, hardened to 55 to 57&nbsp;HRC, sharpened with 15° on each side</dd></div>
+                <div><dt>Making it</dt><dd>laser cut from a 3&nbsp;mm sheet, then hardened and ground; the grinding takes away 46% of the steel</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p>When I read our plan of 2024 again, I found a mistake. With our own numbers, the longest chain of tasks goes through the handle and takes 19&nbsp;days, not 18&nbsp;days through the blade.</p>
+          <p>It is a design on the computer. The knife is not built and not tested.</p>
+          <p><a href="documents/knife-assembly-drawing.pdf">Assembly drawing with parts list (PDF)</a><br><a href="documents/knife-blade-drawing.pdf">Drawing of the blade (PDF)</a></p>
+        </div>
+      </article>
+
       <article id="delta-robot">
         <header>
           <h3>Delta robot in SOLIDWORKS</h3>
@@ -327,6 +379,60 @@
           </div>
           <p>It is a design concept: strength, tolerances and control are not checked yet.</p>
           <p><a href="https://github.com/yusuf-unipd/delta-robot">3D model, STEP file and time-lapse on GitHub</a></p>
+        </div>
+      </article>
+
+      <article id="rover">
+        <header>
+          <h3>Rovers with a student team</h3>
+          <p>Mind Cloud, Alexandria University<br>September 2022 to September 2023<br>Technical team mentor</p>
+        </header>
+        <div class="body">
+          <p>Mind Cloud is a robotics team of students at the Faculty of Engineering in Alexandria. The team builds rovers and autonomous vehicles and takes them to competitions. For one year I was a technical team mentor. I helped to design and assemble the robots, to connect the sensors and to find faults in the prototypes, and I mentored students.</p>
+          <div class="pair">
+            <figure>
+              <img src="images/rover.jpg" width="1000" height="1250" loading="lazy" alt="Youssef Mohamed holds a rover with four large wheels on yellow rims. On top are electronic boards with many cables, an antenna, an orange warning light and a red emergency stop button.">
+              <figcaption>A rover of the team, March 2023: electronic boards, a power board with fuses, an antenna, a warning light and an emergency stop.</figcaption>
+            </figure>
+            <figure>
+              <img src="images/rover-vivian.jpg" width="800" height="1264" loading="lazy" alt="Youssef Mohamed kneels next to a low black vehicle with four wheels, a rear wing and the name Vivian cut into its side">
+              <figcaption>Vivian, another vehicle of the team, also in March 2023.</figcaption>
+            </figure>
+          </div>
+          <div class="pair">
+            <figure>
+              <img src="images/rover-arm.jpg" width="900" height="1087" loading="lazy" alt="A gripper arm made of aluminium profile with two red jaws, held up in a workshop">
+              <figcaption>A gripper arm in the workshop, January 2023. A screw in the middle closes the red jaws.</figcaption>
+            </figure>
+            <div>
+              <dl>
+                <div><dt>My part</dt><dd>help with design, assembly, sensors and troubleshooting, and mentoring</dd></div>
+                <div><dt>Results of the team in 2023</dt><dd>third place in the Unmanned Ground Vehicle Competition (UGVC), third place and best presentation in <a href="https://landminefree.org/2023-scores/">Minesweepers</a></dd></div>
+              </dl>
+            </div>
+          </div>
+          <p>The robots and the results belong to the whole team.</p>
+        </div>
+      </article>
+
+      <article id="line-follower">
+        <header>
+          <h3>Line follower robot</h3>
+          <p>Programs: May 2024, during my BSc<br>Simulation and new program: 2026<br>Arduino, C++, JavaScript</p>
+          <p>Related courses: Basics of Automatic Control, Power Electronics and Industrial Automation (BSc)</p>
+        </header>
+        <div class="body">
+          <p>In May 2024 I programmed a small robot with an Arduino, infrared sensors and two motors. It follows a black line on the floor. I still have the programs. To see how good they were, I built a simulation of the robot and translated them line by line.</p>
+          <p>All three hold the line in curves. The last one could even drive much faster: with one number changed, it needs 11&nbsp;seconds for an oval of 6&nbsp;m instead of 55. But at a right angle all three fail. They don't know what to do when no sensor sees the line, or when all of them do.</p>
+          <figure>
+            <picture>
+              <source srcset="images/line-corner-phone.png" media="(max-width: 640px)" width="800" height="900">
+              <img src="images/line-corner.png" width="1600" height="490" loading="lazy" alt="Four small pictures of a robot at a right angle in a black line. The program of 7 May drives straight on, the programs of 21 and 22 May stop at the corner, and the program of 2026 takes both corners.">
+            </picture>
+            <figcaption>All four programs at the same corner. The yellow sensors see the line.</figcaption>
+          </figure>
+          <p>The new program calculates where the line is, and remembers on which side it was. In the simulation it finishes all three tracks, also with 40&nbsp;different robots with weaker batteries or uneven motors. It has not run on the real robot yet.</p>
+          <p class="buttons"><a class="button" href="line.html">Draw a track</a></p>
         </div>
       </article>
 
@@ -733,7 +839,7 @@
           <span class="when">Sep 2022 to Sep 2023</span>
           <div>
             <h3>Technical Team Mentor, Mind Cloud rover project</h3>
-            <p>Helped design and assemble autonomous mobile robots, integrate sensors and troubleshoot prototypes, and mentored students.</p>
+            <p>Helped design and assemble autonomous mobile robots, integrate sensors and troubleshoot prototypes, and mentored students. <a href="#rover">Photos and results</a></p>
           </div>
         </li>
         <li>

@@ -65,6 +65,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 .button.danger:hover { border-color: #c0392b; background: #fbeceb; color: #b03a2e; }
 .button.danger[aria-pressed="true"] { border-color: #8e2a1f; background: #c0392b; color: #fff; box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35); }
 .sim #emergency { min-width: 11rem; }                /* "Emergency stop" and "Release" need the same place */
+.sim .button.wide { min-width: 8.6rem; }              /* the words on this button change */
 .sim button { touch-action: manipulation; }
 .sim button.button:active { transform: translateY(2px); }
 .sim .button.next { background: var(--accent); color: #fff; }
@@ -128,7 +129,22 @@ code { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: 0.92
 .file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .file:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
 #shot { max-width: 60rem; margin-top: 1.25rem; }
+.sensor-view { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 1.5rem 2rem; align-items: start; margin-top: 1rem; }
+.sensor-view figure { margin: 0; }
+.rules { margin: 0; padding: 0; list-style: none; }
+.rules li { padding: 0.35rem 0.8rem; border-left: 4px solid var(--line); }
+.rules strong { color: var(--ink); font-weight: 600; }
+.rules strong::after { content: ":"; }
+.rules .active { border-color: var(--accent); background: #e4f0ef; color: var(--ink); }
+#floor.drawing { cursor: crosshair; touch-action: none; }
+.results { width: 100%; max-width: 46rem; margin-top: 1rem; border-collapse: collapse; }
+.results th, .results td { padding: 0.5rem 1rem 0.5rem 0.4rem; border-bottom: 1px solid var(--line); text-align: left; font-variant-numeric: tabular-nums; }
+.results thead th { color: var(--soft); font-weight: 400; }
+.results tbody th { color: var(--ink); font-weight: 600; }
+.results .now { background: #e4f0ef; }
+.results .bad { color: #b03a2e; }
 @media (max-width: 40rem) {
+  .sensor-view { grid-template-columns: minmax(0, 1fr); }
   .sim-message { min-height: 3.4rem; }                /* two lines, so that the buttons do not move */
   .sim-message.long { min-height: 6.8rem; }           /* four lines */
   .steady { min-height: 9.2rem; }

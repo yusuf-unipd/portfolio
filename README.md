@@ -2,12 +2,13 @@
 
 **[Open the website](https://yusuf-unipd.github.io/portfolio/)**
 
-Engineering projects from my BSc in Production Engineering, my MSc in Mechatronics and my own time: machine design in SOLIDWORKS, PLC programming, simulation and motion control in MATLAB and C++, AI for inspection and fault detection, lean and production planning, and power electronics.
+Engineering projects from my BSc in Production Engineering, my MSc in Mechatronics and my own time: machine design in SOLIDWORKS, mobile robots, PLC programming, simulation and motion control in MATLAB and C++, AI for inspection and fault detection, lean and production planning, and power electronics.
 
-Nine projects run live in the browser:
+Ten projects run live in the browser:
 
 - [A PLC in your browser](https://yusuf-unipd.github.io/portfolio/plc.html): a packing station with a program in Structured Text
 - [Move a thin sheet](https://yusuf-unipd.github.io/portfolio/sheet.html): a fast axis that stops without shaking
+- [Draw a track for a robot](https://yusuf-unipd.github.io/portfolio/line.html): my line follower programs from 2024 against a new one
 - [Set up the workplace](https://yusuf-unipd.github.io/portfolio/workplace.html): ergonomics of a workbench, and an AI that checks your posture
 - [Can you beat the AI?](https://yusuf-unipd.github.io/portfolio/inspection.html): find defective circuit boards
 - [Walk into the robot cell](https://yusuf-unipd.github.io/portfolio/safety.html): safety distance between robot and people
@@ -22,14 +23,15 @@ Nine projects run live in the browser:
 |---|---|
 | `index.html` | the page |
 | `style.css` | colours and layout |
-| `plc.html`, `sheet.html`, `workplace.html`, `inspection.html`, `safety.html`, `planning.html`, `bearing.html`, `rewinder.html`, `fleet.html` | the live pages |
+| `plc.html`, `sheet.html`, `workplace.html`, `inspection.html`, `safety.html`, `planning.html`, `bearing.html`, `rewinder.html`, `fleet.html`, `line.html` | the live pages |
 | `*-model.js`, `plc-runtime.js`, `plc-machine.js`, `plc-program.js` | the calculations of the live pages |
 | `*-page.js`, `simulation.css` | their drawings and controls |
 | `smooth.js`, `plc-worker.js` | long calculations in the background, so that the pictures never stop |
 | `*-data.js` | data for the live pages |
 | `pose` | the pose detection by Google (MediaPipe, Apache 2.0) for the camera check |
-| `images` | pictures, plots and videos (names ending in `-phone` are shown on small screens) |
-| `documents` | drawings of the gripper, the adapters and the control box, strength checks, summary of the quadrotor coursework |
+| `line-follower-2026.ino` | the new line follower program for the Arduino |
+| `images` | photos, pictures, plots and videos (names ending in `-phone` are shown on small screens) |
+| `documents` | drawings of the gripper, the adapters, the control box and the knife, strength checks, summary of the quadrotor coursework |
 | `Youssef_Mohamed_CV.pdf`, `Youssef_Mohamed_CV_IT.pdf` | CV in English and Italian |
 | `LICENSE.md` | who may use what |
 

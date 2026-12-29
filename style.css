@@ -198,8 +198,8 @@ nav {
 
 .live {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.75rem 1.4rem;
   margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
