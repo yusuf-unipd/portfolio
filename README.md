@@ -27,6 +27,7 @@ Ten projects run live in the browser:
 | `*-model.js`, `plc-runtime.js`, `plc-machine.js`, `plc-program.js` | the calculations of the live pages |
 | `*-page.js`, `simulation.css` | their drawings and controls |
 | `smooth.js`, `plc-worker.js` | long calculations in the background, so that the pictures never stop |
+| `compare.js` | the line between a photo and its 3D model |
 | `*-data.js` | data for the live pages |
 | `pose` | the pose detection by Google (MediaPipe, Apache 2.0) for the camera check |
 | `line-follower-2026.ino` | the new line follower program for the Arduino |

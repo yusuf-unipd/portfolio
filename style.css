@@ -320,6 +320,96 @@ figcaption {
   margin: 0;
 }
 
+/* Photo and 3D model in one picture, with a line to drag */
+
+.compare-view {
+  --cut: 50%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.compare-view .model {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--cut));
+}
+
+.compare-view div span {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.6rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 0.3rem;
+  background: rgb(255 255 255 / 88%);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.compare-view .model span {
+  right: 0.6rem;
+  left: auto;
+}
+
+.compare-view::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--cut);
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.compare-view.ready {
+  cursor: ew-resize;
+}
+
+.compare-view input {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.compare-grip {
+  position: absolute;
+  top: 50%;
+  left: var(--cut);
+  z-index: 1;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -1.25rem 0 0 -1.25rem;
+  padding: 0.35rem;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+}
+
+.compare-grip svg {
+  display: block;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.compare-view input:focus-visible + .compare-grip {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
 .body ol {
   margin: 0 0 1rem;
   padding-left: 1.4rem;

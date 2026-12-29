@@ -101,13 +101,16 @@
       <div class="behind">
         <div>
           <p>I translated our three programs line by line from the Arduino files into JavaScript, with their waiting times. The program of 7&nbsp;May prints its numbers over a slow cable in every round, so it only decides 30&nbsp;times per second. It also needs a black bar as start and finish.</p>
-          <p>We did not measure the car in 2024. So its size, motors, sensors and grip are typical values here. The lap times are good for comparing the programs, but they do not predict the real car.</p>
+          <p>We did not measure the car in 2024. So its size, motors, sensors and grip are typical values here. In 2026 I measured the car in a photo for the 3D model: there are 107&nbsp;mm between the axles, the simulation uses 115&nbsp;mm. The lap times are good for comparing the programs, but they do not predict the real car.</p>
           <p>The new program uses the same five sensors, which only say black or white. It calculates where the line is, steers against the distance and its change (PD control), and remembers on which side the line was. I tested it with 40&nbsp;different robots on the three tracks, and all of them finished. It has not run on the real car yet.</p>
           <p><a href="line-follower-2026.ino" download>The new program for the Arduino (.ino)</a><br><a href="index.html#line-follower">Read the case study</a></p>
         </div>
         <figure>
-          <img src="images/line-car.jpg" width="1200" height="857" loading="lazy" alt="The real car on a table, with four yellow wheels, green plates, an Arduino board and many coloured cables">
-          <figcaption>The real car during the assembly, April 2024. Here it has two sensors at the front, in the end it had five.</figcaption>
+          <div class="compare-view" data-name="the car">
+            <div><img src="images/line-car.jpg" width="1200" height="857" loading="lazy" alt="Photo of the real car on a table, with four yellow wheels, green plates, an Arduino board and many coloured cables"><span>Photo</span></div>
+            <div class="model"><img src="images/line-car-model.jpg" width="1200" height="857" loading="lazy" alt="The 3D model of the car with five sensors, seen from the same place"><span>3D model</span></div>
+          </div>
+          <figcaption>The real car during the assembly, April 2024, and my 3D model of it. Drag the line. In the photo it has two sensors at the front, in the end it had five.</figcaption>
         </figure>
       </div>
     </section>
@@ -117,5 +120,6 @@
   <script src="smooth.js"></script>
   <script src="line-model.js"></script>
   <script src="line-page.js"></script>
+  <script src="compare.js"></script>
 </body>
 </html>
