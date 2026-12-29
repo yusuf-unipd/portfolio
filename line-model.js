@@ -1,5 +1,5 @@
 /* Line follower robot: track, motors, sensors and the programs. Nothing here needs the page, so it can be tested alone.
-   The three programs of May 2024 are translated line by line from my Arduino files. */
+   The three programs of May 2024 are translated line by line from the Arduino files of our team. */
 "use strict";
 
 const LINE = (() => {
@@ -8,10 +8,12 @@ const LINE = (() => {
   const CELL = 0.002;                            // m, size of a point of the floor picture
   const BAR = { long: 0.12, wide: 0.025 };       // m, black bar at the start for the program of 7 May
 
-  // The robot was not measured in 2024. These are typical values for such a robot.
+  // The car had four wheels. Nobody measured it in 2024, so these are typical values for this kind of kit.
   const ROBOT = {
-    wheelbase: 0.14,                             // m, from wheel to wheel
-    ahead: 0.09,                                 // m, from the wheels to the sensors
+    side: 0.135,                                 // m, between the left and the right wheels
+    axles: 0.115,                                // m, between the front and the rear wheels
+    turning: 0.23,                               // m, four wheels slide in a curve: the car turns as if it were 1.7 times wider
+    ahead: 0.15,                                 // m, from the middle of the car to the sensors
     still: 35,                                   // a motor starts to turn above this PWM value (0 to 255)
     perStep: 0.0052,                             // m/s for every PWM step above it
     lag: 0.15,                                   // s, time constant of the motors with the weight of the robot
@@ -449,7 +451,7 @@ const LINE = (() => {
       this.leftSpeed = follow(this.leftSpeed, left, this.options.left, dt);
       const speed = (this.leftSpeed + this.rightSpeed) / 2;
       const most = ROBOT.grip / Math.max(0.05, Math.abs(speed));             // rad/s, limit in a curve
-      const turning = (this.rightSpeed - this.leftSpeed) / ROBOT.wheelbase;
+      const turning = (this.rightSpeed - this.leftSpeed) / ROBOT.turning;
       this.angle += Math.max(-most, Math.min(most, turning)) * dt;
       this.x += speed * Math.cos(this.angle) * dt;
       this.y += speed * Math.sin(this.angle) * dt;

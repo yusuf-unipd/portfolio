@@ -217,20 +217,27 @@
     g.restore();
   }
 
-  function drawRobot(g, scale) {
+  function drawRobot(g, scale) {                 // the car from above, forward is to the right
     g.save();
     g.translate(run.x, run.y);
     g.rotate(run.angle);
     g.lineWidth = Math.max(0.004, 1.2 / scale);
     g.strokeStyle = COLOUR.ink;
-    g.fillStyle = COLOUR.ink;
-    for (const side of [-1, 1]) g.fillRect(-0.033, (side * ROBOT.wheelbase) / 2 - 0.013, 0.066, 0.026);
     g.fillStyle = "rgba(0, 112, 107, 0.78)";
     g.beginPath();
-    g.roundRect(-0.075, -0.052, 0.15, 0.104, 0.015);
+    g.roundRect(-0.125, -0.05, 0.25, 0.1, 0.018);
     g.fill();
     g.stroke();
     g.fillStyle = COLOUR.ink;
+    for (const end of [-1, 1]) {
+      for (const side of [-1, 1]) {
+        g.beginPath();
+        g.roundRect((end * ROBOT.axles) / 2 - 0.0325, (side * ROBOT.side) / 2 - 0.0135, 0.065, 0.027, 0.005);
+        g.fill();
+      }
+    }
+    g.fillRect(0.12, -0.03, ROBOT.ahead - 0.12, 0.006);            // holders of the sensors
+    g.fillRect(0.12, 0.024, ROBOT.ahead - 0.12, 0.006);
     g.fillRect(ROBOT.ahead - 0.008, -0.045, 0.016, 0.09);
     for (const pin of run.program.sensors) {
       g.fillStyle = run.sees(SENSORS[pin]) ? "#ffd21f" : COLOUR.floor;

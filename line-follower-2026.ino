@@ -1,8 +1,9 @@
 /*
-  Line follower, new program, December 2026
+  Line follower, new program, 2026
 
-  Same robot as in May 2024: Arduino Uno, L298N driver, two DC motors, five infrared sensors
-  that only say black or white. Tested in the simulation on my website, not yet on the robot:
+  For the car of our team from May 2024: Arduino Uno, L298N driver, DC motors on the left and on
+  the right, five infrared sensors that only say black or white. Tested in the simulation on my
+  website, not yet on the car:
   https://yusuf-unipd.github.io/portfolio/line.html
 
   Youssef Mohamed

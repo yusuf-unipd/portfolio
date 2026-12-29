@@ -137,14 +137,16 @@ code { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: 0.92
 .rules strong::after { content: ":"; }
 .rules .active { border-color: var(--accent); background: #e4f0ef; color: var(--ink); }
 #floor.drawing { cursor: crosshair; touch-action: none; }
+.behind { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: start; margin-top: 1rem; }
+.behind figure { margin: 0.4rem 0 0; }
 .results { width: 100%; max-width: 46rem; margin-top: 1rem; border-collapse: collapse; }
 .results th, .results td { padding: 0.5rem 1rem 0.5rem 0.4rem; border-bottom: 1px solid var(--line); text-align: left; font-variant-numeric: tabular-nums; }
 .results thead th { color: var(--soft); font-weight: 400; }
-.results tbody th { color: var(--ink); font-weight: 600; }
+.results tbody th { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .results .now { background: #e4f0ef; }
 .results .bad { color: #b03a2e; }
 @media (max-width: 40rem) {
-  .sensor-view { grid-template-columns: minmax(0, 1fr); }
+  .sensor-view, .behind { grid-template-columns: minmax(0, 1fr); }
   .sim-message { min-height: 3.4rem; }                /* two lines, so that the buttons do not move */
   .sim-message.long { min-height: 6.8rem; }           /* four lines */
   .steady { min-height: 9.2rem; }
