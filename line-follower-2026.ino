@@ -1,7 +1,7 @@
 /*
   Line follower, new program, 2026
 
-  For the car of our team from May 2024: Arduino Uno, L298N driver, DC motors on the left and on
+  For my car from May 2024: Arduino Uno, L298N driver, DC motors on the left and on
   the right, five infrared sensors that only say black or white. Tested in the simulation on my
   website, not yet on the car:
   https://yusuf-unipd.github.io/portfolio/line.html

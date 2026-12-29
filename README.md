@@ -8,7 +8,7 @@ Ten projects run live in the browser:
 
 - [A PLC in your browser](https://yusuf-unipd.github.io/portfolio/plc.html): a packing station with a program in Structured Text
 - [Move a thin sheet](https://yusuf-unipd.github.io/portfolio/sheet.html): a fast axis that stops without shaking
-- [Draw a track for a robot](https://yusuf-unipd.github.io/portfolio/line.html): the line follower programs of our BSc team from 2024 against a new one
+- [Draw a track for a robot](https://yusuf-unipd.github.io/portfolio/line.html): my line follower programs from my BSc in 2024 against a new one
 - [Set up the workplace](https://yusuf-unipd.github.io/portfolio/workplace.html): ergonomics of a workbench, and an AI that checks your posture
 - [Can you beat the AI?](https://yusuf-unipd.github.io/portfolio/inspection.html): find defective circuit boards
 - [Walk into the robot cell](https://yusuf-unipd.github.io/portfolio/safety.html): safety distance between robot and people

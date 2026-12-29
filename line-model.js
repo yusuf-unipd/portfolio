@@ -1,5 +1,5 @@
 /* Line follower robot: track, motors, sensors and the programs. Nothing here needs the page, so it can be tested alone.
-   The three programs of May 2024 are translated line by line from the Arduino files of our team. */
+   The three programs of May 2024 are translated line by line from my Arduino files. */
 "use strict";
 
 const LINE = (() => {
