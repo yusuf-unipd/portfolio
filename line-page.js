@@ -11,7 +11,7 @@
   const FONT = '"Segoe UI", system-ui, sans-serif';
   const TIMES = [1, 3, 10];
   const TIME_NAMES = ["real time", "3 times faster", "10 times faster"];
-  const NAMES = { may7: "7 May 2024", may21: "21 May 2024", may22: "22 May 2024", now2026: "2026" };
+  const NAMES = { may7: "7 May 2024", may21: "21 May 2024", may22: "22 May 2024", improved: "Improved" };
 
   // What each program does, in the order in which it asks. The model says which rule is active.
   const RULES = {
@@ -39,7 +39,7 @@
       ["only the left black", "sharp left, left wheel stops"],
       ["nothing fits, for example all white", "the last movement goes on"],
     ],
-    now2026: [
+    improved: [
       ["one to three black", "their average is the position of the line, steer against position and change"],
       ["all white", "turn to the side where the line was"],
       ["four or five black", "a crossing, keep the direction"],
@@ -49,7 +49,7 @@
     may7: { 1: "Lost the line. All four sensors are white, and this program takes that for “straight ahead”.", 2: "Stopped too early. All four sensors were black, and this program takes that for the end." },
     may21: { 3: "Stopped. All three sensors are black, and this program takes that for the end.", 6: "Stopped. No sensor sees the line, and then this program switches the motors off." },
     may22: { 0: "Stopped. Four sensors are black, and this program takes that for the end.", 7: "Lost the line. No rule fits when all sensors are white, so the last movement goes on." },
-    now2026: {},
+    improved: {},
   };
 
   let track = null;
@@ -112,7 +112,7 @@
   function whyLost() {
     const reason = WHY[run.name][run.board.rule];
     if (reason) return reason;
-    if (run.name === "now2026" && chosen("track") === "own") return "You win: the new program lost your line.";
+    if (run.name === "improved" && chosen("track") === "own") return "You win: the improved program lost your line.";
     return "Lost the line. This speed is too high here.";
   }
 
@@ -400,7 +400,7 @@
   const TRIES = {
     corner: () => choose("corners", "may21"),
     faster: () => choose("oval", "may22", 160),
-    draw: () => choose("own", "now2026"),
+    draw: () => choose("own", "improved"),
   };
   for (const button of document.querySelectorAll("[data-try]")) {
     button.addEventListener("click", () => TRIES[button.dataset.try]());

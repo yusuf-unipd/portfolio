@@ -357,9 +357,9 @@ const LINE = (() => {
     }
   }
 
-  // line-follower-2026.ino: the same robot and sensors, a new program.
+  // line-follower-improved.ino: the same robot and sensors, an improved program.
   const NEW = { period: 0.005, kp: 30, kd: 3.5, filter: 0.1, lost: 7 };
-  function* now2026(a, base, tune = NEW) {
+  function* improved(a, base, tune = NEW) {
     const SENSOR = [A4, A1, A0, A2, A3];         // from left to right
     const WEIGHT = [4, 2, 0, -2, -4];
     let position = 0;                            // of the line, from -4 (right) to 4 (left)
@@ -399,7 +399,7 @@ const LINE = (() => {
     may7: { run: may7, base: 60, bar: true, sensors: [11, 8, 7, 6] },
     may21: { run: may21, base: 70, bar: false, sensors: [A1, A0, A2] },
     may22: { run: may22, base: 55, bar: false, sensors: [A4, A1, A0, A2, A3] },
-    now2026: { run: now2026, base: 150, bar: false, sensors: [A4, A1, A0, A2, A3] },
+    improved: { run: improved, base: 150, bar: false, sensors: [A4, A1, A0, A2, A3] },
   };
 
   // ------------------------------------------------------------------ one run on a track

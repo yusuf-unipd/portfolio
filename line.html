@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Line follower robot, live simulation | Youssef Mohamed</title>
-  <meta name="description" content="Live simulation of a small robot that follows a black line. Draw a track and compare my three Arduino programs from May 2024 with a new one.">
+  <meta name="description" content="Live simulation of a small robot that follows a black line. Draw a track and compare my three Arduino programs from May 2024 with an improved one.">
   <link rel="canonical" href="https://yusuf-unipd.github.io/portfolio/line.html">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -21,7 +21,7 @@
 
   <main class="wrap sim-page">
     <h1>Line follower robot</h1>
-    <p class="role">In spring 2024, I built a small car that follows a black line. Here my old programs drive again, next to a new one. You can draw the track.</p>
+    <p class="role">In spring 2024, I built a small car that follows a black line. Here my old programs drive again, next to an improved one. You can draw the track.</p>
 
     <section id="simulation" class="sim" aria-label="Live simulation">
       <canvas id="floor" width="1080" height="540" role="img" aria-label="A white floor seen from above, with a black line in a closed loop. A small robot car with four wheels follows the line."></canvas>
@@ -33,7 +33,7 @@
           <label><input type="radio" name="program" value="may7"> 7 May 2024: four sensors, PID</label>
           <label><input type="radio" name="program" value="may21"> 21 May 2024: three sensors, rules</label>
           <label><input type="radio" name="program" value="may22" checked> 22 May 2024: five sensors, rules</label>
-          <label><input type="radio" name="program" value="now2026"> 2026: five sensors, new program</label>
+          <label><input type="radio" name="program" value="improved"> Improved program: five sensors</label>
         </fieldset>
         <fieldset>
           <legend>Track</legend>
@@ -81,7 +81,7 @@
           <tr data-program="may7"><th scope="row">7 May 2024</th><td>…</td><td>…</td></tr>
           <tr data-program="may21"><th scope="row">21 May 2024</th><td>…</td><td>…</td></tr>
           <tr data-program="may22"><th scope="row">22 May 2024</th><td>…</td><td>…</td></tr>
-          <tr data-program="now2026"><th scope="row">2026</th><td>…</td><td>…</td></tr>
+          <tr data-program="improved"><th scope="row">Improved</th><td>…</td><td>…</td></tr>
         </tbody>
       </table>
       <p class="small">For the fastest safe lap I only change the base speed, up to 200. It is the number in brackets. Safe means that three robots finish: a normal one, one with a weaker left motor and one with a weaker right motor.</p>
@@ -92,7 +92,7 @@
       <ol class="tries">
         <li><strong>Send the old programs around right angles.</strong> No one gets through. Two take the black corner for the finish and stop, the third drives straight on. <button type="button" class="link" data-try="corner">Do it for me</button></li>
         <li><strong>Change one number.</strong> The last program of 2024 needs 51&nbsp;seconds for the oval. With a base speed of 160 instead of 55 it needs 10. The program was good, only slow. <button type="button" class="link" data-try="faster">Do it for me</button></li>
-        <li><strong>Draw your own track.</strong> The new program manages a rectangle and a figure eight. Can you draw a line that it loses? <button type="button" class="link" data-try="draw">Do it for me</button></li>
+        <li><strong>Draw your own track.</strong> The improved program manages a rectangle and a figure eight. Can you draw a line that it loses? <button type="button" class="link" data-try="draw">Do it for me</button></li>
       </ol>
     </section>
 
@@ -101,9 +101,9 @@
       <div class="behind">
         <div>
           <p>I translated my three programs line by line from the Arduino files into JavaScript, with their waiting times. The program of 7&nbsp;May prints its numbers over a slow cable in every round, so it only decides 30&nbsp;times per second. It also needs a black bar as start and finish.</p>
-          <p>I did not measure the car in 2024. So its size, motors, sensors and grip are typical values here. In 2026 I measured the car in a photo for the 3D model: there are 107&nbsp;mm between the axles, the simulation uses 115&nbsp;mm. The lap times are good for comparing the programs, but they do not predict the real car.</p>
-          <p>The new program uses the same five sensors, which only say black or white. It calculates where the line is, steers against the distance and its change (PD control), and remembers on which side the line was. I tested it with 40&nbsp;different robots on the three tracks, and all of them finished. It has not run on the real car yet.</p>
-          <p><a href="line-follower-2026.ino" download>The new program for the Arduino (.ino)</a><br><a href="index.html#line-follower">Read the case study</a></p>
+          <p>I did not measure the car in 2024. So its size, motors, sensors and grip are typical values here. On the real car there are about 107&nbsp;mm between the axles, the simulation uses 115&nbsp;mm. The lap times are good for comparing the programs, but they do not predict the real car.</p>
+          <p>The improved program uses the same five sensors, which only say black or white. It calculates where the line is, steers against the distance and its change (PD control), and remembers on which side the line was. I tested it with 40&nbsp;different robots on the three tracks, and all of them finished. It has not run on the real car yet.</p>
+          <p><a href="line-follower-improved.ino" download>The improved program for the Arduino (.ino)</a><br><a href="index.html#line-follower">Read the case study</a></p>
         </div>
         <figure>
           <div class="compare-view" data-name="the car">
@@ -116,7 +116,7 @@
     </section>
   </main>
 
-  <footer class="wrap"><p>Youssef Mohamed, 2026</p></footer>
+  <footer class="wrap"><p>Youssef Mohamed</p></footer>
   <script src="smooth.js"></script>
   <script src="line-model.js"></script>
   <script src="line-page.js"></script>

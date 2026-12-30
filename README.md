@@ -8,7 +8,7 @@ Ten projects run live in the browser:
 
 - [A PLC in your browser](https://yusuf-unipd.github.io/portfolio/plc.html): a packing station with a program in Structured Text
 - [Move a thin sheet](https://yusuf-unipd.github.io/portfolio/sheet.html): a fast axis that stops without shaking
-- [Draw a track for a robot](https://yusuf-unipd.github.io/portfolio/line.html): my line follower programs from my BSc in 2024 against a new one
+- [Draw a track for a robot](https://yusuf-unipd.github.io/portfolio/line.html): my line follower programs from my BSc in 2024 against an improved one
 - [Set up the workplace](https://yusuf-unipd.github.io/portfolio/workplace.html): ergonomics of a workbench, and an AI that checks your posture
 - [Can you beat the AI?](https://yusuf-unipd.github.io/portfolio/inspection.html): find defective circuit boards
 - [Walk into the robot cell](https://yusuf-unipd.github.io/portfolio/safety.html): safety distance between robot and people
@@ -30,7 +30,7 @@ Ten projects run live in the browser:
 | `compare.js` | the line between a photo and its 3D model |
 | `*-data.js` | data for the live pages |
 | `pose` | the pose detection by Google (MediaPipe, Apache 2.0) for the camera check |
-| `line-follower-2026.ino` | the new line follower program for the Arduino |
+| `line-follower-improved.ino` | the improved line follower program for the Arduino |
 | `images` | photos, pictures, plots and videos (names ending in `-phone` are shown on small screens) |
 | `documents` | drawings of the gripper, the adapters, the control box and the knife, strength checks, summary of the quadrotor coursework |
 | `Youssef_Mohamed_CV.pdf` | CV |
@@ -40,7 +40,7 @@ To update the CV, replace the PDF and keep the same file name. GitHub Pages publ
 
 ## Rights and credits
 
-© 2026 Youssef Mohamed. All rights reserved. Please ask me before you reuse texts, pictures, videos or drawings. The details are in [LICENSE.md](LICENSE.md).
+© Youssef Mohamed. All rights reserved. Please ask me before you reuse texts, pictures, videos or drawings. The details are in [LICENSE.md](LICENSE.md).
 
 The delta robot is the exception: it is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 Several projects were done in teams, as marked on the page, and their results belong to the whole team.
