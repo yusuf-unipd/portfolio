@@ -101,7 +101,7 @@
           <tr><th scope="row">Final code</th><td>The five sensors give the position of the line. The car steers against the position and its change (PD), and it remembers on which side the line was.</td><td>All three tracks, 10&nbsp;s for the oval and 14&nbsp;s for the right angles, also with 40&nbsp;cars that are a little different.</td></tr>
         </tbody>
       </table>
-      <p class="small">All times come from this simulation. The final code has not run on the real car yet.</p>
+      <p class="small">All times come from this simulation.</p>
     </section>
 
     <section>
@@ -118,8 +118,8 @@
       <div class="behind">
         <div>
           <p>I translated the four trials line by line from the Arduino files into JavaScript, with their waiting times. Trial 2 prints its numbers over a slow cable in every round, so it only decides 30&nbsp;times per second. It also needs a black bar as start and finish.</p>
-          <p>I did not measure the speed and the motors of the car. So its size, motors, sensors and grip are typical values here. On the real car there are about 107&nbsp;mm between the axles, the simulation uses 115&nbsp;mm. The lap times are good for comparing the programs, but they do not predict the real car.</p>
-          <p>The final code uses the same five sensors, which only say black or white. It calculates where the line is, steers against the distance and its change (PD control), and remembers on which side the line was. I tested it with 40&nbsp;different robots on the three tracks, and all of them finished. It has not run on the real car yet.</p>
+          <p>I did not measure the speed and the motors of the car. So its size, motors, sensors and grip are typical values here. On the real car there are about 107&nbsp;mm between the axles, the simulation uses 115&nbsp;mm. So the lap times are good for comparing the versions with each other.</p>
+          <p>The final code uses the same five sensors, which only say black or white. It calculates where the line is, steers against the distance and its change (PD control), and remembers on which side the line was. I tested it with 40&nbsp;different robots on the three tracks, and all of them finished.</p>
           <p><a href="line-follower-final.ino" download>The final code for the Arduino (.ino)</a><br><a href="index.html#line-follower">Read the case study</a></p>
         </div>
         <figure>

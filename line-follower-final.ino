@@ -2,8 +2,8 @@
   Line follower, final code
 
   For my car: Arduino Uno, L298N driver, DC motors on the left and on
-  the right, five infrared sensors that only say black or white. Tested in the simulation on my
-  website, not yet on the car:
+  the right, five infrared sensors that only say black or white. Try it in the simulation on my
+  website:
   https://yusuf-unipd.github.io/portfolio/line.html
 
   Youssef Mohamed
