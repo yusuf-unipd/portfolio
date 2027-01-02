@@ -1,14 +1,14 @@
 /* Line follower robot: track, motors, sensors and the programs. Nothing here needs the page, so it can be tested alone.
-   The three programs of May 2024 are translated line by line from my Arduino files. */
+   The four trials are translated line by line from my Arduino files. */
 "use strict";
 
 const LINE = (() => {
   const FLOOR = { width: 3, height: 1.5 };       // m
   const LINE_WIDTH = 0.025;                      // m
   const CELL = 0.002;                            // m, size of a point of the floor picture
-  const BAR = { long: 0.12, wide: 0.025 };       // m, black bar at the start for the program of 7 May
+  const BAR = { long: 0.12, wide: 0.025 };       // m, black bar at the start for trial 2
 
-  // The car had four wheels. Nobody measured it in 2024, so these are typical values for this kind of kit.
+  // The car has four wheels. It was not measured, so these are typical values for this kind of kit.
   const ROBOT = {
     side: 0.135,                                 // m, between the left and the right wheels
     axles: 0.115,                                // m, between the front and the rear wheels
@@ -28,8 +28,9 @@ const LINE = (() => {
   const A3 = "A3";
   const A4 = "A4";
   const SENSORS = {
-    11: 0.0255, 8: 0.0085, 7: -0.0085, 6: -0.0255,         // four sensors, 7 May
-    [A4]: 0.034, [A1]: 0.017, [A0]: 0, [A2]: -0.017, [A3]: -0.034,       // three, later five sensors
+    LEFT: 0.016, RIGHT: -0.016,                            // two sensors, trial 1
+    11: 0.0255, 8: 0.0085, 7: -0.0085, 6: -0.0255,         // four sensors, trial 2
+    [A4]: 0.034, [A1]: 0.017, [A0]: 0, [A2]: -0.017, [A3]: -0.034,       // three sensors in trial 3, later five
   };
   const HIGH = 1;
   const LOW = 0;
@@ -209,8 +210,65 @@ const LINE = (() => {
   }
 
   // ------------------------------------------------------------------ the programs
-  // test4.ino, 7 May 2024: four sensors and a PID controller. Starts and stops at a black bar.
-  function* may7(a, base) {
+  // test1.ino, trial 1: two sensors and the PID library. Above the line the sensors give 1, but this program waits for 0.
+  function* trial1(a, base) {
+    const LEFT_SENSOR = "LEFT";
+    const RIGHT_SENSOR = "RIGHT";
+    const BACK_SPEED = 50;
+    const pid = () => {                          // PID_v1 with setpoint 1: Kp 5, Ki 0.2, Kd 0.1, a new value every 100 ms
+      const state = { at: -1, sum: 0, before: 0, output: 0 };
+      return (input, now) => {
+        if (now - state.at >= 0.1) {
+          const error = 1 - input;
+          state.sum = Math.max(0, Math.min(255, state.sum + 0.02 * error));
+          state.output = Math.max(0, Math.min(255, 5 * error + state.sum - (input - state.before)));
+          state.before = input;
+          state.at = now;
+        }
+        return state.output;
+      };
+    };
+    const leftPID = pid();
+    const rightPID = pid();
+    while (true) {
+      const LeftSensor = a.digitalRead(LEFT_SENSOR);
+      const RightSensor = a.digitalRead(RIGHT_SENSOR);
+      const leftSpeed = Math.max(0, base - leftPID(LeftSensor, a.run.time));
+      const rightSpeed = Math.max(0, base - rightPID(RightSensor, a.run.time));
+      a.decisions++;
+      let back = LeftSensor === LOW;
+      if (!back) {
+        a.digitalWrite(4, HIGH);
+        a.digitalWrite(5, LOW);
+        a.analogWrite(10, leftSpeed);
+        back = RightSensor === LOW;
+        if (!back) {
+          a.digitalWrite(2, HIGH);
+          a.digitalWrite(3, LOW);
+          a.analogWrite(9, rightSpeed);
+        }
+      }
+      if (back) {                                // moveBack(): stop, wait, half a second back. But the pins are set for ahead.
+        for (const pin of [2, 3, 4, 5]) a.digitalWrite(pin, LOW);
+        a.rule = 1;
+        yield 0.5;
+        a.digitalWrite(4, HIGH);
+        a.digitalWrite(5, LOW);
+        a.digitalWrite(2, HIGH);
+        a.digitalWrite(3, LOW);
+        a.analogWrite(10, BACK_SPEED);
+        a.analogWrite(9, BACK_SPEED);
+        a.rule = 2;
+        yield 0.5;
+      } else {
+        a.rule = 0;
+        yield PASS;
+      }
+    }
+  }
+
+  // test4.ino, trial 2: four sensors and a PID controller. Starts and stops at a black bar.
+  function* trial2(a, base) {
     const irSensors = [6, 7, 8, 11];
     const irReadings = [0, 0, 0, 0];
     const kp = 13;
@@ -280,8 +338,8 @@ const LINE = (() => {
     while (true) yield 0.05;
   }
 
-  // Line_Follower_Robot.ino, 21 May 2024: three sensors and simple rules.
-  function* may21(a, base) {
+  // Line_Follower_Robot.ino, trial 3: three sensors and simple rules.
+  function* trial3(a, base) {
     const MS = A0;
     const LS = A1;
     const RS = A2;
@@ -315,8 +373,8 @@ const LINE = (() => {
     }
   }
 
-  // sketch_may22a.ino, 22 May 2024: five sensors, no waiting. If no rule fits, the last movement goes on.
-  function* may22(a, base) {
+  // trial 4: five sensors, no waiting. If no rule fits, the last movement goes on.
+  function* trial4(a, base) {
     const R_Speed = base;
     const L_Speed = base - 1;
     const LFSensor = [0, 0, 0, 0, 0];
@@ -357,9 +415,9 @@ const LINE = (() => {
     }
   }
 
-  // line-follower-improved.ino: the same robot and sensors, an improved program.
-  const NEW = { period: 0.005, kp: 30, kd: 3.5, filter: 0.1, lost: 7 };
-  function* improved(a, base, tune = NEW) {
+  // line-follower-final.ino, the final code: the same five sensors, now with the position of the line and a memory.
+  const FINAL = { period: 0.005, kp: 30, kd: 3.5, filter: 0.1, lost: 7 };
+  function* final(a, base, tune = FINAL) {
     const SENSOR = [A4, A1, A0, A2, A3];         // from left to right
     const WEIGHT = [4, 2, 0, -2, -4];
     let position = 0;                            // of the line, from -4 (right) to 4 (left)
@@ -396,10 +454,11 @@ const LINE = (() => {
   }
 
   const PROGRAMS = {
-    may7: { run: may7, base: 60, bar: true, sensors: [11, 8, 7, 6] },
-    may21: { run: may21, base: 70, bar: false, sensors: [A1, A0, A2] },
-    may22: { run: may22, base: 55, bar: false, sensors: [A4, A1, A0, A2, A3] },
-    improved: { run: improved, base: 150, bar: false, sensors: [A4, A1, A0, A2, A3] },
+    trial1: { run: trial1, base: 100, bar: false, sensors: ["LEFT", "RIGHT"] },
+    trial2: { run: trial2, base: 60, bar: true, sensors: [11, 8, 7, 6] },
+    trial3: { run: trial3, base: 70, bar: false, sensors: [A1, A0, A2] },
+    trial4: { run: trial4, base: 55, bar: false, sensors: [A4, A1, A0, A2, A3] },
+    final: { run: final, base: 150, bar: false, sensors: [A4, A1, A0, A2, A3] },
   };
 
   // ------------------------------------------------------------------ one run on a track
@@ -540,5 +599,5 @@ const LINE = (() => {
     return rows;
   }
 
-  return { FLOOR, LINE_WIDTH, BAR, ROBOT, SENSORS, PROGRAMS, NEW, Track, Run, track, drawnTrack, lap, compare };
+  return { FLOOR, LINE_WIDTH, BAR, ROBOT, SENSORS, PROGRAMS, FINAL, Track, Run, track, drawnTrack, lap, compare };
 })();

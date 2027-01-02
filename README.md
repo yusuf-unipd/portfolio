@@ -8,7 +8,7 @@ Ten projects run live in the browser:
 
 - [A PLC in your browser](https://yusuf-unipd.github.io/portfolio/plc.html): a packing station with a program in Structured Text
 - [Move a thin sheet](https://yusuf-unipd.github.io/portfolio/sheet.html): a fast axis that stops without shaking
-- [Draw a track for a robot](https://yusuf-unipd.github.io/portfolio/line.html): my line follower programs from my BSc in 2024 against an improved one
+- [Draw a track for a robot](https://yusuf-unipd.github.io/portfolio/line.html): all versions of my line follower, from trial 1 to the final code
 - [Set up the workplace](https://yusuf-unipd.github.io/portfolio/workplace.html): ergonomics of a workbench, and an AI that checks your posture
 - [Can you beat the AI?](https://yusuf-unipd.github.io/portfolio/inspection.html): find defective circuit boards
 - [Walk into the robot cell](https://yusuf-unipd.github.io/portfolio/safety.html): safety distance between robot and people
@@ -28,9 +28,11 @@ Ten projects run live in the browser:
 | `*-page.js`, `simulation.css` | their drawings and controls |
 | `smooth.js`, `plc-worker.js` | long calculations in the background, so that the pictures never stop |
 | `compare.js` | the line between a photo and its 3D model |
+| `more.js` | the buttons under every project: why, how, what I changed, questions |
+| `reports` | one PDF for every project, with the same texts |
 | `*-data.js` | data for the live pages |
 | `pose` | the pose detection by Google (MediaPipe, Apache 2.0) for the camera check |
-| `line-follower-improved.ino` | the improved line follower program for the Arduino |
+| `line-follower-final.ino` | the final code of the line follower for the Arduino |
 | `images` | photos, pictures, plots and videos (names ending in `-phone` are shown on small screens) |
 | `documents` | drawings of the gripper, the adapters, the control box and the knife, strength checks, summary of the quadrotor coursework |
 | `Youssef_Mohamed_CV.pdf` | CV |

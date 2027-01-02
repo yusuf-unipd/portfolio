@@ -11,16 +11,20 @@
   const FONT = '"Segoe UI", system-ui, sans-serif';
   const TIMES = [1, 3, 10];
   const TIME_NAMES = ["real time", "3 times faster", "10 times faster"];
-  const NAMES = { may7: "7 May 2024", may21: "21 May 2024", may22: "22 May 2024", improved: "Improved" };
-
+  
   // What each program does, in the order in which it asks. The model says which rule is active.
   const RULES = {
-    may7: [
+    trial1: [
+      ["both sensors give 1", "both wheels ahead, the PID library sets the speed"],
+      ["one sensor gives 0", "the program takes this for the line: stop for half a second"],
+      ["after the stop", "half a second back, but the pins are set for ahead"],
+    ],
+    trial2: [
       ["at the start", "0.45 seconds straight ahead, to leave the black bar"],
       ["then 30 times per second", "error from −3 to 3 from the four sensors, PID controller, all white means 0"],
       ["all four black", "stop, this is the bar at the end"],
     ],
-    may21: [
+    trial3: [
       ["only the middle black", "forward"],
       ["middle and left black", "turn left on the spot"],
       ["middle and right black", "turn right on the spot"],
@@ -29,7 +33,7 @@
       ["only the right black", "left wheel drives, right wheel stops"],
       ["all white", "stop"],
     ],
-    may22: [
+    trial4: [
       ["four neighbours black", "stop"],
       ["all five black", "turn left"],
       ["the middle black", "forward"],
@@ -39,17 +43,21 @@
       ["only the left black", "sharp left, left wheel stops"],
       ["nothing fits, for example all white", "the last movement goes on"],
     ],
-    improved: [
+    final: [
       ["one to three black", "their average is the position of the line, steer against position and change"],
       ["all white", "turn to the side where the line was"],
       ["four or five black", "a crossing, keep the direction"],
     ],
   };
   const WHY = {                                  // why a lap ended too early
-    may7: { 1: "Lost the line. All four sensors are white, and this program takes that for “straight ahead”.", 2: "Stopped too early. All four sensors were black, and this program takes that for the end." },
-    may21: { 3: "Stopped. All three sensors are black, and this program takes that for the end.", 6: "Stopped. No sensor sees the line, and then this program switches the motors off." },
-    may22: { 0: "Stopped. Four sensors are black, and this program takes that for the end.", 7: "Lost the line. No rule fits when all sensors are white, so the last movement goes on." },
-    improved: {},
+    trial1: {
+      1: "Lost the line. This program reads black and white the wrong way round, so it creeps ahead and never steers.",
+      2: "Lost the line. This program reads black and white the wrong way round, so it creeps ahead and never steers.",
+    },
+    trial2: { 1: "Lost the line. All four sensors are white, and this program takes that for “straight ahead”.", 2: "Stopped too early. All four sensors were black, and this program takes that for the end." },
+    trial3: { 3: "Stopped. All three sensors are black, and this program takes that for the end.", 6: "Stopped. No sensor sees the line, and then this program switches the motors off." },
+    trial4: { 0: "Stopped. Four sensors are black, and this program takes that for the end.", 7: "Lost the line. No rule fits when all sensors are white, so the last movement goes on." },
+    final: {},
   };
 
   let track = null;
@@ -112,7 +120,7 @@
   function whyLost() {
     const reason = WHY[run.name][run.board.rule];
     if (reason) return reason;
-    if (run.name === "improved" && chosen("track") === "own") return "You win: the improved program lost your line.";
+    if (run.name === "final" && chosen("track") === "own") return "You win: the final code lost your line.";
     return "Lost the line. This speed is too high here.";
   }
 
@@ -398,9 +406,9 @@
     $("simulation").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   const TRIES = {
-    corner: () => choose("corners", "may21"),
-    faster: () => choose("oval", "may22", 160),
-    draw: () => choose("own", "improved"),
+    corner: () => choose("corners", "trial3"),
+    faster: () => choose("oval", "trial4", 160),
+    draw: () => choose("own", "final"),
   };
   for (const button of document.querySelectorAll("[data-try]")) {
     button.addEventListener("click", () => TRIES[button.dataset.try]());

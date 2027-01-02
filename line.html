@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Line follower robot, live simulation | Youssef Mohamed</title>
-  <meta name="description" content="Live simulation of a small robot that follows a black line. Draw a track and compare my three Arduino programs from May 2024 with an improved one.">
+  <meta name="description" content="Live simulation of a small robot that follows a black line. Draw a track and compare four trials with the final code.">
   <link rel="canonical" href="https://yusuf-unipd.github.io/portfolio/line.html">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -21,7 +21,7 @@
 
   <main class="wrap sim-page">
     <h1>Line follower robot</h1>
-    <p class="role">In spring 2024, I built a small car that follows a black line. Here my old programs drive again, next to an improved one. You can draw the track.</p>
+    <p class="role">I built a small car that follows a black line. Here you can drive all versions of its program, from trial 1 to the final code. You can also draw the track.</p>
 
     <section id="simulation" class="sim" aria-label="Live simulation">
       <canvas id="floor" width="1080" height="540" role="img" aria-label="A white floor seen from above, with a black line in a closed loop. A small robot car with four wheels follows the line."></canvas>
@@ -30,10 +30,11 @@
       <div class="sim-controls">
         <fieldset>
           <legend>Program</legend>
-          <label><input type="radio" name="program" value="may7"> 7 May 2024: four sensors, PID</label>
-          <label><input type="radio" name="program" value="may21"> 21 May 2024: three sensors, rules</label>
-          <label><input type="radio" name="program" value="may22" checked> 22 May 2024: five sensors, rules</label>
-          <label><input type="radio" name="program" value="improved"> Improved program: five sensors</label>
+          <label><input type="radio" name="program" value="trial1"> Trial 1: two sensors</label>
+          <label><input type="radio" name="program" value="trial2"> Trial 2: four sensors, PID</label>
+          <label><input type="radio" name="program" value="trial3"> Trial 3: three sensors, rules</label>
+          <label><input type="radio" name="program" value="trial4"> Trial 4: five sensors, rules</label>
+          <label><input type="radio" name="program" value="final" checked> Final code: position and memory</label>
         </fieldset>
         <fieldset>
           <legend>Track</legend>
@@ -43,7 +44,7 @@
           <label><input type="radio" name="track" value="own"> Draw your own</label>
         </fieldset>
         <div class="sliders">
-          <label>Base speed of the motors, 0 to 255 <output id="baseOut">55, as in the program</output><input id="base" type="range" min="45" max="200" step="5" value="55"></label>
+          <label>Base speed of the motors, 0 to 255 <output id="baseOut">150, as in the program</output><input id="base" type="range" min="45" max="200" step="5" value="150"></label>
         </div>
         <div class="sliders">
           <label>Time <output id="fastOut">3 times faster</output><input id="fast" type="range" min="0" max="2" step="1" value="1"></label>
@@ -78,21 +79,37 @@
       <table class="results">
         <thead><tr><th scope="col">Program</th><th scope="col">Its own speed</th><th scope="col">Fastest safe lap</th></tr></thead>
         <tbody>
-          <tr data-program="may7"><th scope="row">7 May 2024</th><td>…</td><td>…</td></tr>
-          <tr data-program="may21"><th scope="row">21 May 2024</th><td>…</td><td>…</td></tr>
-          <tr data-program="may22"><th scope="row">22 May 2024</th><td>…</td><td>…</td></tr>
-          <tr data-program="improved"><th scope="row">Improved</th><td>…</td><td>…</td></tr>
+          <tr data-program="trial1"><th scope="row">Trial 1</th><td>…</td><td>…</td></tr>
+          <tr data-program="trial2"><th scope="row">Trial 2</th><td>…</td><td>…</td></tr>
+          <tr data-program="trial3"><th scope="row">Trial 3</th><td>…</td><td>…</td></tr>
+          <tr data-program="trial4"><th scope="row">Trial 4</th><td>…</td><td>…</td></tr>
+          <tr data-program="final"><th scope="row">Final code</th><td>…</td><td>…</td></tr>
         </tbody>
       </table>
       <p class="small">For the fastest safe lap I only change the base speed, up to 200. It is the number in brackets. Safe means that three robots finish: a normal one, one with a weaker left motor and one with a weaker right motor.</p>
     </section>
 
+    <section id="changes">
+      <h2>From trial 1 to the final code</h2>
+      <table class="results steps">
+        <thead><tr><th scope="col">Version</th><th scope="col">What I changed</th><th scope="col">What came out</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Trial 1</th><td>Two sensors and a ready-made PID library.</td><td>It creeps ahead and never steers. The program waits for 0 above the line, but my sensors give 1 there.</td></tr>
+          <tr><th scope="row">Trial 2</th><td>Black and white the right way round. Four sensors give an error from −3 to 3. I wrote the PID controller myself, with a black bar as start and finish.</td><td>It follows all curves: 46&nbsp;s for the oval. But it prints text in every round, so it decides only 30&nbsp;times per second. At a right angle it drives straight on.</td></tr>
+          <tr><th scope="row">Trial 3</th><td>Three sensors and simple rules instead of PID. In tight places the car turns on the spot.</td><td>Faster, 38&nbsp;s. But it often loses tight curves, and it stops as soon as all sensors are black or all are white.</td></tr>
+          <tr><th scope="row">Trial 4</th><td>Five sensors. No printing and no waiting. If no rule fits, the last movement goes on.</td><td>It holds every curve. It is slow, 51&nbsp;s, only because of one number: with a base speed of 160 instead of 55 it needs 10&nbsp;s. At a right angle it still stops.</td></tr>
+          <tr><th scope="row">Final code</th><td>The five sensors give the position of the line. The car steers against the position and its change (PD), and it remembers on which side the line was.</td><td>All three tracks, 10&nbsp;s for the oval and 14&nbsp;s for the right angles, also with 40&nbsp;cars that are a little different.</td></tr>
+        </tbody>
+      </table>
+      <p class="small">All times come from this simulation. The final code has not run on the real car yet.</p>
+    </section>
+
     <section>
       <h2>Three things to try</h2>
       <ol class="tries">
-        <li><strong>Send the old programs around right angles.</strong> No one gets through. Two take the black corner for the finish and stop, the third drives straight on. <button type="button" class="link" data-try="corner">Do it for me</button></li>
-        <li><strong>Change one number.</strong> The last program of 2024 needs 51&nbsp;seconds for the oval. With a base speed of 160 instead of 55 it needs 10. The program was good, only slow. <button type="button" class="link" data-try="faster">Do it for me</button></li>
-        <li><strong>Draw your own track.</strong> The improved program manages a rectangle and a figure eight. Can you draw a line that it loses? <button type="button" class="link" data-try="draw">Do it for me</button></li>
+        <li><strong>Send the trials around right angles.</strong> No one gets through. Trials 3 and 4 stop at the black corner, trial 2 drives straight on. <button type="button" class="link" data-try="corner">Do it for me</button></li>
+        <li><strong>Change one number.</strong> Trial 4 needs 51&nbsp;seconds for the oval. With a base speed of 160 instead of 55 it needs 10. The program was good, only slow. <button type="button" class="link" data-try="faster">Do it for me</button></li>
+        <li><strong>Draw your own track.</strong> The final code manages a rectangle and a figure eight. Can you draw a line that it loses? <button type="button" class="link" data-try="draw">Do it for me</button></li>
       </ol>
     </section>
 
@@ -100,17 +117,17 @@
       <h2>What is behind it</h2>
       <div class="behind">
         <div>
-          <p>I translated my three programs line by line from the Arduino files into JavaScript, with their waiting times. The program of 7&nbsp;May prints its numbers over a slow cable in every round, so it only decides 30&nbsp;times per second. It also needs a black bar as start and finish.</p>
-          <p>I did not measure the car in 2024. So its size, motors, sensors and grip are typical values here. On the real car there are about 107&nbsp;mm between the axles, the simulation uses 115&nbsp;mm. The lap times are good for comparing the programs, but they do not predict the real car.</p>
-          <p>The improved program uses the same five sensors, which only say black or white. It calculates where the line is, steers against the distance and its change (PD control), and remembers on which side the line was. I tested it with 40&nbsp;different robots on the three tracks, and all of them finished. It has not run on the real car yet.</p>
-          <p><a href="line-follower-improved.ino" download>The improved program for the Arduino (.ino)</a><br><a href="index.html#line-follower">Read the case study</a></p>
+          <p>I translated the four trials line by line from the Arduino files into JavaScript, with their waiting times. Trial 2 prints its numbers over a slow cable in every round, so it only decides 30&nbsp;times per second. It also needs a black bar as start and finish.</p>
+          <p>I did not measure the speed and the motors of the car. So its size, motors, sensors and grip are typical values here. On the real car there are about 107&nbsp;mm between the axles, the simulation uses 115&nbsp;mm. The lap times are good for comparing the programs, but they do not predict the real car.</p>
+          <p>The final code uses the same five sensors, which only say black or white. It calculates where the line is, steers against the distance and its change (PD control), and remembers on which side the line was. I tested it with 40&nbsp;different robots on the three tracks, and all of them finished. It has not run on the real car yet.</p>
+          <p><a href="line-follower-final.ino" download>The final code for the Arduino (.ino)</a><br><a href="index.html#line-follower">Read the case study</a></p>
         </div>
         <figure>
           <div class="compare-view" data-name="the car">
             <div><img src="images/line-car.jpg" width="1200" height="857" loading="lazy" alt="Photo of the real car on a table, with four yellow wheels, green plates, an Arduino board and many coloured cables"><span>Photo</span></div>
             <div class="model"><img src="images/line-car-model.jpg" width="1200" height="857" loading="lazy" alt="The 3D model of the car with the same two sensors, seen from the same place"><span>3D model</span></div>
           </div>
-          <figcaption>The real car during the assembly, April 2024, and my 3D model of it. Drag the line. Here it has two sensors at the front, in the end it had five.</figcaption>
+          <figcaption>The real car during the assembly, and my 3D model of it. Drag the line. Here it has two sensors at the front, in the end it had five.</figcaption>
         </figure>
       </div>
     </section>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-label="Two bars. Before, the machine waits while people prepare, change, adjust and tidy up. After, the preparation is done while the machine still works, two people work at the same time, and the stop is much shorter." font-family="Segoe UI, system-ui, sans-serif">
+  <text x="0" y="22" font-size="20" font-weight="600" fill="#122d46">Before</text>
+  <rect x="0" y="36" width="170" height="46" fill="#9fb3c1"/><text x="85" y="65" font-size="17" text-anchor="middle" fill="#122d46">machine works</text>
+  <rect x="172" y="36" width="168" height="46" fill="#e0a651"/><text x="256" y="65" font-size="17" text-anchor="middle" fill="#122d46">prepare</text>
+  <rect x="342" y="36" width="128" height="46" fill="#00706b"/><text x="406" y="65" font-size="17" text-anchor="middle" fill="#fff">change</text>
+  <rect x="472" y="36" width="108" height="46" fill="#00706b"/><text x="526" y="65" font-size="17" text-anchor="middle" fill="#fff">adjust</text>
+  <rect x="582" y="36" width="118" height="46" fill="#e0a651"/><text x="641" y="65" font-size="17" text-anchor="middle" fill="#122d46">tidy up</text>
+  <rect x="702" y="36" width="198" height="46" fill="#9fb3c1"/><text x="801" y="65" font-size="17" text-anchor="middle" fill="#122d46">machine works</text>
+  <path d="M172 96 h528" stroke="#b03a2e" stroke-width="3"/><path d="M172 88 v16 M700 88 v16" stroke="#b03a2e" stroke-width="3"/>
+  <text x="436" y="120" font-size="17" text-anchor="middle" fill="#b03a2e">the machine stands still</text>
+  <text x="0" y="168" font-size="20" font-weight="600" fill="#122d46">After</text>
+  <rect x="0" y="182" width="270" height="46" fill="#9fb3c1"/><text x="135" y="211" font-size="17" text-anchor="middle" fill="#122d46">machine works</text>
+  <rect x="100" y="232" width="170" height="46" fill="#e0a651"/><text x="185" y="261" font-size="17" text-anchor="middle" fill="#122d46">prepare</text>
+  <rect x="272" y="182" width="146" height="46" fill="#00706b"/><text x="345" y="211" font-size="17" text-anchor="middle" fill="#fff">change</text>
+  <rect x="272" y="232" width="146" height="46" fill="#00706b"/><text x="345" y="261" font-size="17" text-anchor="middle" fill="#fff">adjust</text>
+  <rect x="420" y="182" width="480" height="46" fill="#9fb3c1"/><text x="660" y="211" font-size="17" text-anchor="middle" fill="#122d46">machine works</text>
+  <rect x="420" y="232" width="118" height="46" fill="#e0a651"/><text x="479" y="261" font-size="17" text-anchor="middle" fill="#122d46">tidy up</text>
+  <path d="M272 292 h146" stroke="#b03a2e" stroke-width="3"/><path d="M272 284 v16 M418 284 v16" stroke="#b03a2e" stroke-width="3"/>
+  <text x="345" y="318" font-size="17" text-anchor="middle" fill="#b03a2e">the machine stands still</text>
+</svg>

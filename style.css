@@ -445,6 +445,162 @@ dd {
   margin: 0;
 }
 
+/* More about a project: closed until somebody asks (more.js) */
+
+.more {
+  margin-top: 1.5rem;
+}
+
+.more summary {
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.more.ready summary {
+  display: none;
+}
+
+.more.ready details[open] {
+  margin-top: 0.9rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: 0.5rem;
+  background: var(--panel);
+}
+
+.more details > :last-child,
+.more figure:last-child {
+  margin-bottom: 0;
+}
+
+.more li {
+  padding: 0.25rem 0;
+}
+
+.more ul,
+.more ol {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.more dl {
+  margin: 0;
+}
+
+.more dl div:first-child {
+  border-top: 0;
+}
+
+.more dl div:last-child {
+  border-bottom: 0;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pills button,
+.pills a {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 2rem;
+  background: #fff;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pills button:hover,
+.pills a:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.pills button[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.pills button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.versions {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.versions th,
+.versions td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.versions thead th {
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.versions tbody th {
+  width: 7.5rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.versions td:nth-child(2) {
+  width: 42%;
+}
+
+.versions tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+@media (max-width: 40rem) {
+  .more.ready details[open] {
+    padding: 0.9rem 1rem;
+  }
+
+  .versions thead {
+    position: absolute;
+    left: -999rem;
+  }
+
+  .versions tr {
+    display: block;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .versions tr:last-child {
+    border-bottom: 0;
+  }
+
+  .versions tbody th,
+  .versions td,
+  .versions td:nth-child(2) {
+    display: block;
+    width: auto;
+    padding: 0.1rem 0;
+    border-bottom: 0;
+  }
+
+  .versions td::before {
+    content: attr(data-label) ": ";
+    color: var(--soft);
+  }
+}
+
 /* Experience and skills */
 
 .timeline {
